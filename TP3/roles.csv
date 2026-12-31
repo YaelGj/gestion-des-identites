@@ -1,0 +1,8 @@
+droit,description,comptabilite-fournisseurs,tresorerie,comptabilite-clients,controle-de-gestion,direction-financiere
+lire-ecritures,consulter les écritures comptables,TODO(TP3.1-1),TODO(TP3.1-8),oui,oui,TODO(TP3.1-15)
+saisir-facture,saisir une facture fournisseur,TODO(TP3.1-2),TODO(TP3.1-9),non,non,TODO(TP3.1-16)
+creer-fournisseur,créer un fournisseur,TODO(TP3.1-3),TODO(TP3.1-10),non,non,TODO(TP3.1-17)
+valider-paiement,valider un paiement,TODO(TP3.1-4),TODO(TP3.1-11),non,non,TODO(TP3.1-18)
+emettre-facture-client,émettre une facture client,TODO(TP3.1-5),TODO(TP3.1-12),oui,non,TODO(TP3.1-19)
+exporter-ecritures,exporter les écritures,TODO(TP3.1-6),TODO(TP3.1-13),non,oui,TODO(TP3.1-20)
+gerer-budget,modifier le budget,TODO(TP3.1-7),TODO(TP3.1-14),non,oui,TODO(TP3.1-21)

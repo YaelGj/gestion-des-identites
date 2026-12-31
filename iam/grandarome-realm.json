@@ -1,0 +1,129 @@
+{
+  "realm": "grandarome",
+  "enabled": true,
+  "eventsEnabled": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "lire-ecritures"
+      },
+      {
+        "name": "creer-fournisseur"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "comptabilite-fournisseurs",
+      "realmRoles": [
+        "lire-ecritures",
+        "creer-fournisseur"
+      ]
+    },
+    {
+      "name": "tresorerie",
+      "realmRoles": [
+        "lire-ecritures"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "nmoulin",
+      "enabled": true,
+      "firstName": "Nadège",
+      "lastName": "Moulin",
+      "email": "nmoulin@grandarome.example",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Essai-Nadege-1",
+          "temporary": false
+        }
+      ],
+      "groups": [],
+      "realmRoles": [
+        "default-roles-grandarome",
+        "lire-ecritures"
+      ]
+    },
+    {
+      "username": "btamis",
+      "enabled": true,
+      "firstName": "Bruno",
+      "lastName": "Tamis",
+      "email": "btamis@grandarome.example",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Essai-Bruno-1",
+          "temporary": false
+        }
+      ],
+      "groups": [
+        "/comptabilite-fournisseurs"
+      ],
+      "realmRoles": [
+        "default-roles-grandarome"
+      ]
+    },
+    {
+      "username": "cfiltre",
+      "enabled": true,
+      "firstName": "Colette",
+      "lastName": "Filtre",
+      "email": "cfiltre@grandarome.example",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Essai-Colette-1",
+          "temporary": false
+        }
+      ],
+      "groups": [],
+      "realmRoles": [
+        "default-roles-grandarome",
+        "lire-ecritures"
+      ]
+    },
+    {
+      "username": "hsoucoupe",
+      "enabled": true,
+      "firstName": "Hugo",
+      "lastName": "Soucoupe",
+      "email": "hsoucoupe@grandarome.example",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Essai-Hugo-1",
+          "temporary": false
+        }
+      ],
+      "groups": [
+        "/comptabilite-fournisseurs"
+      ],
+      "realmRoles": [
+        "default-roles-grandarome"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "compta",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "/compta/*"
+      ],
+      "webOrigins": [
+        "+"
+      ]
+    }
+  ]
+}

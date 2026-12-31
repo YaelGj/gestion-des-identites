@@ -1,0 +1,29 @@
+# Deux services : Keycloak (les comptes, les rôles, la connexion) et un serveur web.
+# Le serveur web est la seule porte, le port 8080 : il sert les applications et relaie Keycloak.
+name: iam-grandarome
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    # start-dev : mode d'essai. proxy-headers : Keycloak croit le serveur web sur l'adresse à afficher.
+    command: start-dev --import-realm --proxy-headers=xforwarded --hostname-strict=false
+    environment:
+      # Identifiants d'essai de la console, publics : jamais sur un serveur réel.
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin-essai-2026
+    volumes:
+      - donnees:/opt/keycloak/data
+      - ${REALM:-./grandarome-realm.json}:/opt/keycloak/data/import/grandarome-realm.json:ro
+    mem_limit: 1g
+
+  web:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./apps:/usr/share/nginx/html:ro
+    depends_on:
+      - keycloak
+
+volumes:
+  donnees:

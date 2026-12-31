@@ -1,0 +1,6 @@
+brique,besoin_couvert,facilite_utilisateurs,ce_qu_elle_protege,limite,decision,raison
+exemple : un coffre à mots de passe (un logiciel qui les garde) au théâtre,les mots de passe notés sur papier,"un seul mot de passe à retenir, avec une prise en main à prévoir",les applications qui ne savent pas faire de SSO,qui ouvre le coffre lit tous les mots de passe,plus tard,"un seul informaticien, qui commence par les comptes partagés"
+annuaire,TODO(TP5.3-1),TODO(TP5.3-2),TODO(TP5.3-3),TODO(TP5.3-4),TODO(TP5.3-5),TODO(TP5.3-6)
+SSO,TODO(TP5.3-7),TODO(TP5.3-8),TODO(TP5.3-9),TODO(TP5.3-10),TODO(TP5.3-11),TODO(TP5.3-12)
+MFA,TODO(TP5.3-13),TODO(TP5.3-14),TODO(TP5.3-15),TODO(TP5.3-16),TODO(TP5.3-17),TODO(TP5.3-18)
+provisioning,TODO(TP5.3-19),TODO(TP5.3-20),TODO(TP5.3-21),TODO(TP5.3-22),TODO(TP5.3-23),TODO(TP5.3-24)

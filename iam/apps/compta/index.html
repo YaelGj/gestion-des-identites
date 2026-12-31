@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Compta</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<main>
+  <h1>Compta</h1>
+  <p><a href="/">Page d'accueil</a></p>
+  <p id="message" role="status"></p>
+  <div id="contenu" hidden>
+    <p id="personne"></p>
+    <p>
+      <button type="button" data-role="lire-ecritures">Lire les écritures</button>
+      <button type="button" data-role="creer-fournisseur">Créer un fournisseur</button>
+    </p>
+    <p><button type="button" id="deconnexion" class="secondaire">Se déconnecter</button></p>
+    <details><summary>Mon jeton</summary><pre id="mon-jeton"></pre><p id="duree"></p></details>
+  </div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

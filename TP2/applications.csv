@@ -1,0 +1,10 @@
+application,utilisee_par_un_comptable,ou_sont_les_comptes,modele,qui_ferme_le_compte
+Messagerie,oui,liste centrale du siège,TODO(TP2.1-1),TODO(TP2.1-2)
+Partage de fichiers,oui,liste centrale du siège,TODO(TP2.1-3),TODO(TP2.1-4)
+Intranet,oui,liste centrale du siège,TODO(TP2.1-5),TODO(TP2.1-6)
+Formation en ligne (prestataire),oui,"liste centrale du siège, le prestataire accepte la connexion de GrandArome",TODO(TP2.1-7),TODO(TP2.1-8)
+Logiciel comptable,oui,liste propre au logiciel,TODO(TP2.1-9),TODO(TP2.1-10)
+Banque en ligne,oui,liste propre chez la banque,TODO(TP2.1-11),TODO(TP2.1-12)
+Notes de frais,oui,liste propre à l'application,TODO(TP2.1-13),TODO(TP2.1-14)
+Vieux logiciel de stock (ne sait pas faire de fédération),non,liste propre au logiciel,TODO(TP2.1-15),TODO(TP2.1-16)
+Logiciel de la coopérative,non,liste propre à la coopérative,TODO(TP2.1-17),TODO(TP2.1-18)

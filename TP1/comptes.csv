@@ -1,0 +1,16 @@
+compte,utilisateurs,droits,derniere_connexion
+nmoulin,Nadège Moulin (directrice financière),consulter les écritures comptables; exporter les écritures; modifier le budget,27/11/2026
+btamis,Bruno Tamis (trésorier),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur; valider un paiement,30/11/2026
+sdosette,Samir Dosette (comptable fournisseurs),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur,30/11/2026
+cfiltre,Colette Filtre (comptable clients),consulter les écritures comptables; émettre une facture client,28/11/2026
+pmouture,Paula Mouture (contrôleuse de gestion),consulter les écritures comptables; exporter les écritures; modifier le budget,26/11/2026
+acrema,Agnès Crema (clôture annuelle),consulter les écritures comptables; exporter les écritures,15/01/2026
+mmoka,Marius Moka (comptable clients),consulter les écritures comptables; émettre une facture client,24/11/2026
+kcaisse,Karim Caisse (chef d'entrepôt),consulter les factures des transporteurs,20/11/2026
+compta,"Samir, Bruno, Colette et Hugo",consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur; valider un paiement,30/11/2026
+cabinet,les trois personnes du cabinet comptable externe,consulter les écritures comptables; exporter les écritures,25/11/2026
+hsoucoupe,Hugo Soucoupe (alternant),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur,14/10/2026
+gerard.test,Gérard (compte de test),consulter les écritures comptables; créer un fournisseur; valider un paiement,27/10/2026
+admin.leo,Léo (stagiaire informatique),administrer les comptes et les droits,18/11/2026
+admin.thomas,Thomas (directeur technique),administrer les comptes et les droits,12/11/2026
+svc.banque,automatique (envoi des virements à la banque),envoyer les virements validés,30/11/2026

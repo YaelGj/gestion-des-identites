@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des TP</title>
+<style>
+/* Charte v4, mêmes couleurs que kit/supports-pdf/charte.css */
+:root {
+  --encre: #2B2B2B; --fond: #FAF9F6; --marine: #1E2A44; --panneau: #F0EEE6;
+  --ardoise: #4A6A84; --rouille: #AD4F0E; --orange: #D97F35; --gris: #5C6168; --trait: #DDD9CE;
+  --creme: #FBEDE3; --bord-champ: #8C8878;
+  --titre: Cambria, Georgia, serif;
+  --marge: clamp(16px, 3vw, 32px); --bloc: clamp(16px, 2vw, 24px); --rayon: 10px;
+  --ombre: 0 1px 2px #1e2a4414, 0 4px 14px #1e2a440d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 16px/1.55 Calibri, "Segoe UI", system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3 { font-family: var(--titre); color: var(--marine); line-height: 1.2; text-wrap: balance; }
+p { margin: 0 0 12px; }
+a { color: var(--ardoise); font-weight: 600; text-underline-offset: 3px; }
+a:hover { color: var(--rouille); }
+button, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 2px; }
+code { font: .9em Consolas, "Cascadia Mono", monospace; background: var(--panneau); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.haut { background: var(--marine); color: #fff; border-top: 4px solid var(--orange); padding: 16px max(var(--marge), (100% - 1500px) / 2 + var(--marge)) 0; }
+.haut :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.haut-ligne { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
+.haut strong { font: 700 clamp(18px, 2.2vw, 22px)/1.25 var(--titre); }
+#dossier { background: none; border: 1px solid #ffffff80; color: #fff; border-radius: 6px; padding: 7px 14px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#dossier:hover { background: #ffffff1f; }
+#dossier.ouvert { border-color: #ffffff40; }
+/* une seule ligne d'onglets, qui défile si l'écran est étroit */
+#onglets-tp, #onglets-doc { position: relative; display: flex; overflow-x: auto; scrollbar-width: thin; }
+#onglets-tp { gap: 4px; margin-top: 16px; scrollbar-color: #ffffff59 transparent; }
+#onglets-tp button, #onglets-doc button { flex: none; min-height: 44px; white-space: nowrap; }
+#onglets-tp button { background: #ffffff14; color: #fff; border: 0; border-radius: 8px 8px 0 0; padding: 8px 18px; }
+#onglets-tp button:hover { background: #ffffff33; }
+#onglets-tp button[aria-current=true] { background: var(--fond); color: var(--marine); font-weight: 700; }
+#onglets-tp [aria-current=true]:focus-visible { outline-color: var(--ardoise); }
+
+main { max-width: 1500px; margin: 0 auto; padding: var(--marge) var(--marge) 56px; }
+#alerte { background: var(--creme); border: 1px solid var(--rouille); border-radius: var(--rayon); padding: 12px 16px; margin-bottom: 20px; }
+#accueil { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; background: #fff; border: 1px solid var(--orange); border-radius: var(--rayon); box-shadow: var(--ombre); padding: var(--bloc); margin-bottom: 28px; }
+#accueil > :first-child { flex: 1 1 min(100%, 480px); }
+#accueil h2 { margin: 0 0 6px; font-size: 21px; }
+#accueil p { margin: 0; max-width: 85ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.principal, .discret { border-radius: 6px; font-weight: 600; max-width: 100%; }
+.principal { background: var(--marine); color: #fff; border: 1px solid var(--marine); padding: 10px 20px; min-height: 44px; }
+.principal:hover { background: var(--ardoise); border-color: var(--ardoise); }
+.principal:disabled { background: var(--gris); border-color: var(--gris); cursor: default; }
+.discret { background: none; border: 1px solid var(--ardoise); color: var(--ardoise); padding: 6px 14px; min-height: 38px; }
+.discret:hover { background: var(--ardoise); color: #fff; }
+
+.intro { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start; margin-bottom: 28px; }
+.intro > div { flex: 1 1 min(100%, 400px); }
+.intro h1 { font-size: clamp(25px, 3.4vw, 34px); margin: 0 0 8px; }
+.intro p { max-width: 75ch; }
+.intro p:last-child { margin-bottom: 0; }
+.duree { color: var(--gris); font-size: 15px; }
+.avant { background: var(--panneau); border-radius: var(--rayon); padding: 14px 18px; }
+.avant + .avant { margin-top: 12px; }
+.avant b { display: block; margin-bottom: 4px; color: var(--marine); }
+.avant ul { margin: 0; padding-left: 20px; }
+.avant li + li { margin-top: 4px; }
+
+.atelier { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 1000px) { .atelier { grid-template-columns: minmax(0, 1fr); } }
+/* les consignes restent à l'écran pendant que l'élève descend dans ses réponses */
+@media (min-width: 1001px) { .colonne { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; padding: 8px 6px 8px 0; } }
+#avancement { font-weight: 600; color: var(--marine); }
+.barre { height: 8px; border-radius: 4px; background: var(--trait); overflow: hidden; margin: 6px 0 16px; }
+.barre div { height: 100%; width: 0; border-radius: 4px; background: var(--orange); transition: width .3s; }
+#etapes h3 { margin: 24px 0 10px; font-size: 18px; }
+.etape { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); margin-bottom: 10px; }
+.etape.courante { border-color: var(--orange); box-shadow: var(--ombre); }
+.etape > button { display: flex; gap: 12px; align-items: center; width: 100%; min-height: 52px; text-align: left; background: none; border: 0; border-radius: var(--rayon); padding: 10px 16px; }
+.etape > button:hover { background: var(--fond); }
+.etape > button b { flex: 1; min-width: 0; font: 700 17px/1.25 var(--titre); color: var(--marine); }
+.etape > button::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 3px 0; border: solid var(--gris); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.etape > button[aria-expanded=true]::after { margin-top: 4px; transform: rotate(-135deg); }
+.puce { flex: none; min-width: 52px; text-align: center; background: var(--creme); color: var(--rouille); border-radius: 6px; padding: 2px 7px; font-size: 14.5px; font-weight: 700; }
+.faite .puce { background: var(--ardoise); color: #fff; }
+.corps { padding: 4px 16px 16px; }
+.corps ol { margin: 0 0 14px; padding-left: 22px; }
+.corps li { margin-bottom: 8px; padding-left: 2px; }
+.corps li::marker { color: var(--rouille); font-weight: 700; }
+.corps details, .voir { border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.corps details { background: var(--panneau); }
+.voir { background: var(--creme); }
+.voir b { color: var(--rouille); display: block; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: 6px; }
+.fait { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; border-top: 1px solid var(--trait); padding-top: 10px; cursor: pointer; }
+.fait input { width: 22px; height: 22px; margin: 0; accent-color: var(--marine); cursor: pointer; }
+
+.papier, .bloc { background: #fff; border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
+.papier { overflow: hidden; }
+#onglets-doc { background: var(--panneau); border-bottom: 1px solid var(--trait); }
+#onglets-doc button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 16px; line-height: 1.25; text-align: left; }
+#onglets-doc button:hover { background: #ffffff99; }
+#onglets-doc button[aria-current=true] { background: #fff; border-color: var(--orange); font-weight: 700; }
+#onglets-doc :focus-visible { outline-offset: -3px; }
+#onglets-doc small { display: block; color: var(--gris); font-size: 13px; font-weight: 400; }
+.doc { padding: var(--bloc); container-type: inline-size; }
+.doc > :first-child { margin-top: 0; }
+.doc h1 { font-size: 25px; margin: 0 0 12px; }
+.doc h2 { font-size: 20px; border-bottom: 1px solid var(--trait); padding-bottom: 6px; margin: 28px 0 12px; }
+.doc p, .doc li { max-width: 85ch; }
+.defile { overflow-x: auto; scrollbar-width: thin; margin-bottom: 16px; }
+.doc table { border-collapse: collapse; width: 100%; }
+.doc th { background: var(--marine); color: #fff; text-align: left; vertical-align: bottom; padding: 9px 10px; font-size: 14.5px; line-height: 1.3; }
+.doc th code { color: var(--encre); }
+.doc td { border-bottom: 1px solid var(--trait); padding: 8px 10px; vertical-align: top; min-width: 90px; overflow-wrap: normal; }
+.doc pre { background: var(--panneau); border-radius: 8px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.55 Consolas, "Cascadia Mono", monospace; }
+.champ { width: 100%; border: 1px solid var(--bord-champ); border-radius: 6px; background: #fff; padding: 7px 10px; resize: none; field-sizing: content; min-height: 40px; display: block; }
+.champ:hover:enabled { border-color: var(--ardoise); }
+.champ:focus-visible { outline-offset: 0; }
+td .champ { min-width: 80px; }
+.phrase { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 12px; }
+.phrase .champ { flex: 1 1 220px; }
+.champ.active { border-color: var(--orange); background: #FFF9F3; }
+.champ:disabled { background: var(--panneau); border-style: dashed; cursor: not-allowed; }
+/* document étroit : chaque ligne du tableau devient une fiche, le nom de la colonne au-dessus de la valeur */
+@container (max-width: 560px) {
+  .doc thead { display: none; }
+  .doc table, .doc tbody, .doc tr, .doc td { display: block; }
+  .doc tr { border: 1px solid var(--trait); border-radius: 8px; padding: 6px 12px; margin-bottom: 10px; }
+  .doc td { border: 0; padding: 5px 0; overflow-wrap: anywhere; }
+  .doc td:not([data-titre=""])::before { content: attr(data-titre); display: block; color: var(--gris); font-size: 14px; font-weight: 600; }
+}
+.pied-doc { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; border-top: 1px solid var(--trait); padding: 12px var(--bloc); background: var(--fond); color: var(--gris); }
+.pied-doc .etat { flex: 1 1 220px; }
+
+.bloc { padding: var(--bloc); margin-top: 20px; }
+.bloc h2 { margin: 0 0 8px; font-size: 21px; }
+.bloc > :last-child { margin-bottom: 0; }
+.bloc p, .bloc li { max-width: 85ch; }
+.bloc ol { padding-left: 22px; }
+.bloc li { margin-bottom: 6px; }
+.bloc ul:not(.points) { padding-left: 20px; margin-top: 6px; }
+.bloc pre { background: var(--marine); color: #fff; border-radius: 8px; padding: 14px 16px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14.5px/1.6 Consolas, "Cascadia Mono", monospace; }
+.bloc .principal { margin-bottom: 14px; }
+.points { list-style: none; margin: 10px 0; padding: 0; }
+.points li { background: var(--panneau); border-radius: 6px; padding: 6px 12px; margin-bottom: 6px; }
+.points .revoir { background: var(--creme); }
+.revoir b, .drapeau { color: var(--rouille); }
+.drapeau { font-weight: 700; font-size: 15px; white-space: nowrap; }
+.ok b { color: var(--ardoise); }
+footer { text-align: center; color: var(--gris); padding: 0 var(--marge) 28px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="haut">
+  <div class="haut-ligne"><strong id="titre-module"></strong><button id="dossier">Ouvrir mon dossier</button></div>
+  <nav id="onglets-tp" aria-label="Choisir un TP"></nav>
+</header>
+<main>
+  <div id="alerte" role="alert" hidden></div>
+  <section id="accueil">
+    <div><h2>Ouvrez d'abord le dossier de votre dépôt</h2>
+    <p id="accueil-texte">Choisissez le dossier que vous avez cloné sur votre PC. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.</p></div>
+    <div class="actions"><button class="principal" id="ouvrir">Choisir le dossier</button>
+    <button class="discret" id="autre" hidden>Choisir un autre dossier</button></div>
+  </section>
+  <div class="intro" id="intro"></div>
+  <div class="atelier">
+    <section class="colonne" aria-label="Étapes du TP"><div id="avancement"></div><div class="barre"><div id="barre"></div></div><div id="etapes"></div></section>
+    <div>
+      <section class="papier" aria-label="Documents du TP">
+        <nav id="onglets-doc" aria-label="Choisir un document"></nav>
+        <div class="doc" id="doc"></div>
+        <div class="pied-doc" id="pied-doc"><span class="etat" id="etat" role="status"></span><button class="discret" id="vider">Laisser vides les champs restants</button></div>
+      </section>
+      <section class="bloc" id="verifier" hidden>
+        <h2>Vérifier le TP</h2>
+        <p id="ou-verifier">Dans le terminal PowerShell, à la racine du dépôt, avec <code>.venv</code> activé, lancez la vérification. Elle dit « OK » ou l'étape à revoir.</p>
+        <pre id="commande-verif"></pre>
+        <button class="principal" data-copier="commande-verif">Copier la commande</button>
+        <div id="resultat" role="status"></div>
+      </section>
+      <section class="bloc" id="rendre">
+        <h2>Rendre le TP</h2>
+        <p id="controler"></p>
+        <div id="par-github" hidden>
+          <p>Tant que vos fichiers ne sont pas sur GitHub, <strong>rien n'est rendu</strong>.</p>
+          <ol><li>Sur la page GitHub de votre dépôt, ouvrez le dossier <code id="dossier-tp"></code>, puis cliquez sur « Add file », « Upload files ».</li>
+          <li>Faites glisser ces fichiers depuis votre dossier :<ul id="a-envoyer"></ul></li>
+          <li>Cliquez sur « Commit changes ». Les fichiers de même nom sont remplacés.</li></ol>
+        </div>
+        <p id="par-git">Tant que vous n'avez pas envoyé vos fichiers sur GitHub, <strong>rien n'est rendu</strong>. <span id="ou-taper">Ouvrez un terminal dans le dossier de votre dépôt et tapez ces commandes.</span></p>
+        <p id="manque"></p>
+        <pre id="commandes"></pre>
+        <button class="principal" data-copier="commandes">Copier les commandes</button>
+        <p id="relire">Allez ensuite sur la page GitHub de votre dépôt et vérifiez que vos réponses s'y trouvent.</p>
+        <p>Pas encore donné le lien de votre dépôt public ? Faites-le maintenant avec <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform" target="_blank" rel="noopener">le formulaire de rendu</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Yaël Grosjean — yael.grosjean@protonmail.com</footer>
+<script>
+const D = {"module": "GestionDesIdentités", "titre": "Gestion des identités", "travail": "github", "verifier": null, "tps": [{"id": "TP1", "titre": "Les accès de la direction financière", "duree": 85, "debrief": true, "cas": "Nadège Moulin, directrice financière de GrandArome, vous demande un audit des accès au logiciel comptable. Vous êtes consultant en sécurité. Vous lui remettez un rapport avec les risques, leur importance et ce qu'il faut faire.", "controler": null, "avant": [], "etapes": [{"id": "TP1.1", "titre": "Créer son dépôt et lire les données", "bonus": false, "consigne": ["Ouvrez la page du dépôt modèle, dont le formateur vous donne l'adresse. Cliquez sur « Use this template », puis « Create a new repository », et choisissez « Public ».", "Envoyez maintenant le lien de votre dépôt avec le formulaire de rendu, dont l'adresse est dans le README.", "Ouvrez TP1/entretiens.md et TP1/comptes.csv.", "Avant de chercher, notez dans TP1/rapport.md combien de comptes à problème vous pensez trouver."], "indice": "Slide 4.", "voir": "Votre dépôt affiche les dossiers TP1 à TP6, et votre prédiction est écrite.", "commit": "TP1"}, {"id": "TP1.2", "titre": "Repérer et noter les risques", "bonus": false, "consigne": ["Dans TP1/risques.csv, écrivez une ligne par risque, avec le compte concerné, ce qui ne va pas et ce qui peut arriver. Trouvez au moins six risques. Le tableau a huit lignes, laissez vides celles en trop, en effaçant leurs TODO.", "Si votre texte contient une virgule, mettez-le entre guillemets dans le .csv.", "Donnez une note de vraisemblance et une note de gravité, de 1 à 3, puis calculez le score en les multipliant.", "Comparez avec votre binôme et gardez une trace d'un désaccord dans TP1/rapport.md."], "indice": "Slides 10 et 11.", "voir": "Six lignes ou plus, chacune avec un compte qui existe dans comptes.csv et un score entre 1 et 9.", "commit": "TP1"}, {"id": "TP1.3", "titre": "Recommander une bonne pratique par risque", "bonus": false, "consigne": ["Dans TP1/rapport.md, reprenez vos risques du score le plus haut au plus bas.", "Pour chacun, écrivez le compte avec son score, une bonne pratique et l'acteur qui doit agir. Laissez vides les lignes en trop, en effaçant leurs TODO.", "Terminez par trois phrases pour Nadège, avec le risque à traiter en premier, l'action à lancer et ce qu'elle évite.", "Enregistrez avec « Commit changes »."], "indice": "Slides 9 et 10.", "voir": "Chaque risque a une action et un acteur, et votre commit apparaît dans l'historique.", "commit": "TP1"}, {"id": "TP1.4", "titre": "Échanger une relecture avec un autre binôme", "bonus": false, "consigne": ["Le formateur vous donne l'adresse du dépôt d'une personne d'un autre binôme, qui relit le vôtre en retour. S'il reste une personne seule, elle relit le dépôt de démonstration gestion-des-identites-demo, dont le formateur donne aussi l'adresse.", "Dans TP1/relecture.md de votre dépôt, répondez aux quatre questions sur son rapport.", "Écrivez une chose réussie et une chose à améliorer, puis enregistrez avec « Commit changes ».", "Quand votre relecteur a enregistré, lisez ses remarques dans TP1/relecture.md de son dépôt. S'il n'a pas fini, relisez en attendant le dépôt de démonstration."], "indice": "Relisez comme si vous étiez Nadège.", "voir": "Quatre réponses, deux remarques, et les remarques reçues lues.", "commit": "TP1"}, {"id": "TP1.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Écrivez trois questions que vous poseriez à Léo pour compléter ses réponses."], "indice": "", "voir": "", "commit": "TP1"}, {"id": "TP1.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Un compte de comptes.csv semble normal, mais une information manque pour en être sûr. Dites lequel et à qui la demander."], "indice": "", "voir": "", "commit": "TP1"}, {"id": "TP1.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Nadège n'a de budget que pour deux actions ce mois-ci. Choisissez-les et défendez votre choix en cinq lignes."], "indice": "", "voir": "", "commit": "TP1"}, {"id": "TP1.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Écrivez une charte de dix lignes sur l'usage des comptes, que Nadège pourrait envoyer à son équipe."], "indice": "", "voir": "", "commit": "TP1"}], "rendus": [{"chemin": "TP1/risques.csv", "texte": "compte,ce_qui_ne_va_pas,ce_qui_peut_arriver,vraisemblance,gravite,score\nTODO\u0028TP1.2-1),TODO\u0028TP1.2-2),TODO\u0028TP1.2-3),TODO\u0028TP1.2-4),TODO\u0028TP1.2-5),TODO\u0028TP1.2-6)\nTODO\u0028TP1.2-7),TODO\u0028TP1.2-8),TODO\u0028TP1.2-9),TODO\u0028TP1.2-10),TODO\u0028TP1.2-11),TODO\u0028TP1.2-12)\nTODO\u0028TP1.2-13),TODO\u0028TP1.2-14),TODO\u0028TP1.2-15),TODO\u0028TP1.2-16),TODO\u0028TP1.2-17),TODO\u0028TP1.2-18)\nTODO\u0028TP1.2-19),TODO\u0028TP1.2-20),TODO\u0028TP1.2-21),TODO\u0028TP1.2-22),TODO\u0028TP1.2-23),TODO\u0028TP1.2-24)\nTODO\u0028TP1.2-25),TODO\u0028TP1.2-26),TODO\u0028TP1.2-27),TODO\u0028TP1.2-28),TODO\u0028TP1.2-29),TODO\u0028TP1.2-30)\nTODO\u0028TP1.2-31),TODO\u0028TP1.2-32),TODO\u0028TP1.2-33),TODO\u0028TP1.2-34),TODO\u0028TP1.2-35),TODO\u0028TP1.2-36)\nTODO\u0028TP1.2-37),TODO\u0028TP1.2-38),TODO\u0028TP1.2-39),TODO\u0028TP1.2-40),TODO\u0028TP1.2-41),TODO\u0028TP1.2-42)\nTODO\u0028TP1.2-43),TODO\u0028TP1.2-44),TODO\u0028TP1.2-45),TODO\u0028TP1.2-46),TODO\u0028TP1.2-47),TODO\u0028TP1.2-48)\n", "lisible": true, "code": false}, {"chemin": "TP1/rapport.md", "texte": "# TP1 · Rapport à Nadège Moulin\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Ma prédiction\n\nJe pense trouver TODO\u0028TP1.1-1) comptes à problème.\n\n## Un désaccord avec mon binôme\n\nTODO\u0028TP1.2-49)\n\n## Actions, du score le plus haut au plus bas\n\n| Compte et score | Bonne pratique | Qui agit |\n|---|---|---|\n| TODO\u0028TP1.3-1) | TODO\u0028TP1.3-2) | TODO\u0028TP1.3-3) |\n| TODO\u0028TP1.3-4) | TODO\u0028TP1.3-5) | TODO\u0028TP1.3-6) |\n| TODO\u0028TP1.3-7) | TODO\u0028TP1.3-8) | TODO\u0028TP1.3-9) |\n| TODO\u0028TP1.3-10) | TODO\u0028TP1.3-11) | TODO\u0028TP1.3-12) |\n| TODO\u0028TP1.3-13) | TODO\u0028TP1.3-14) | TODO\u0028TP1.3-15) |\n| TODO\u0028TP1.3-16) | TODO\u0028TP1.3-17) | TODO\u0028TP1.3-18) |\n| TODO\u0028TP1.3-19) | TODO\u0028TP1.3-20) | TODO\u0028TP1.3-21) |\n| TODO\u0028TP1.3-22) | TODO\u0028TP1.3-23) | TODO\u0028TP1.3-24) |\n\n## Pour Nadège, en trois phrases\n\nTODO\u0028TP1.3-25)\nTODO\u0028TP1.3-26)\nTODO\u0028TP1.3-27)\n", "lisible": true, "code": false}, {"chemin": "TP1/relecture.md", "texte": "# TP1 · Relecture d'un autre rapport\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\nRapport relu : TODO\u0028TP1.4-1)\n\n## Chaque risque cite-t-il un compte ?\n\nTODO\u0028TP1.4-2)\n\n## Les scores sont-ils justifiés ?\n\nTODO\u0028TP1.4-3)\n\n## Chaque action a-t-elle un acteur ?\n\nTODO\u0028TP1.4-4)\n\n## Que manque-t-il ?\n\nTODO\u0028TP1.4-5)\n\n## Une chose réussie\n\nTODO\u0028TP1.4-6)\n\n## Une chose à améliorer\n\nTODO\u0028TP1.4-7)\n", "lisible": true, "code": false}], "controle": null, "vidable": true, "donnees": [{"chemin": "TP1/entretiens.md", "texte": "# Ce que disent les personnes\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Nadège Moulin, directrice financière\n\n« Le mois dernier, un paiement est parti vers un fournisseur nommé Gérard. Gérard est la plante verte du bureau de Thomas. Le logiciel dit que le paiement a été validé par le compte « compta ». Nous ne savons pas qui l'utilisait ce jour-là. Je réponds des accès à ce logiciel, mais je ne suis pas consultée quand un compte est créé. »\n\n## Bruno Tamis, trésorier\n\n« J'étais comptable fournisseurs, je suis trésorier depuis septembre. On m'a ajouté les paiements et on ne m'a rien retiré, c'est pratique quand Samir est absent. »\n\n## Samir Dosette, comptable fournisseurs\n\n« Pour aller vite, on utilise « compta » : Bruno, Colette, Hugo quand il était là, et moi. Le mot de passe est sur un papier collé sous l'écran. Il n'a pas changé depuis deux ans. »\n\n## Léo, stagiaire informatique\n\n« En octobre, on m'a créé « admin.leo » pour dépanner une imprimante. J'ai gardé le compte. Je crois que le compte de Hugo est encore ouvert, personne ne m'a dit qu'il partait. »\n\n## Thomas, directeur technique\n\n« Hugo a fini son alternance le 30 septembre. « gerard.test » servait à essayer les virements avant une mise à jour, je l'ai appelé comme ma plante. Les trois personnes du cabinet comptable se partagent « cabinet ». »\n\n", "lisible": true, "code": false}, {"chemin": "TP1/comptes.csv", "texte": "compte,utilisateurs,droits,derniere_connexion\nnmoulin,Nadège Moulin (directrice financière),consulter les écritures comptables; exporter les écritures; modifier le budget,27/11/2026\nbtamis,Bruno Tamis (trésorier),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur; valider un paiement,30/11/2026\nsdosette,Samir Dosette (comptable fournisseurs),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur,30/11/2026\ncfiltre,Colette Filtre (comptable clients),consulter les écritures comptables; émettre une facture client,28/11/2026\npmouture,Paula Mouture (contrôleuse de gestion),consulter les écritures comptables; exporter les écritures; modifier le budget,26/11/2026\nacrema,Agnès Crema (clôture annuelle),consulter les écritures comptables; exporter les écritures,15/01/2026\nmmoka,Marius Moka (comptable clients),consulter les écritures comptables; émettre une facture client,24/11/2026\nkcaisse,Karim Caisse (chef d'entrepôt),consulter les factures des transporteurs,20/11/2026\ncompta,\"Samir, Bruno, Colette et Hugo\",consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur; valider un paiement,30/11/2026\ncabinet,les trois personnes du cabinet comptable externe,consulter les écritures comptables; exporter les écritures,25/11/2026\nhsoucoupe,Hugo Soucoupe (alternant),consulter les écritures comptables; saisir une facture fournisseur; créer un fournisseur,14/10/2026\ngerard.test,Gérard (compte de test),consulter les écritures comptables; créer un fournisseur; valider un paiement,27/10/2026\nadmin.leo,Léo (stagiaire informatique),administrer les comptes et les droits,18/11/2026\nadmin.thomas,Thomas (directeur technique),administrer les comptes et les droits,12/11/2026\nsvc.banque,automatique (envoi des virements à la banque),envoyer les virements validés,30/11/2026\n", "lisible": true, "code": false}]}, {"id": "TP2", "titre": "Où doivent vivre les comptes de GrandArome ?", "duree": 95, "debrief": true, "cas": "GrandArome vient de racheter une coopérative, qui a ses propres comptes. Le cabinet comptable externe a aussi besoin du logiciel comptable. Vous êtes responsable de la sécurité des systèmes d'information (en anglais CISO, Chief Information Security Officer). Thomas attend votre choix de modèle rapidement.", "controler": null, "avant": [], "etapes": [{"id": "TP2.1", "titre": "Reconnaître les modèles en place", "bonus": false, "consigne": ["Prédisez : combien de comptes faut-il fermer quand un comptable part ?", "Dans TP2/applications.csv, remplissez la colonne modele pour les neuf applications, avec « centralisé », « décentralisé » ou « fédéré ».", "Dans qui_ferme_le_compte, écrivez la personne ou le service qui ferme ce compte, avec l'aide de TP2/organisation.md.", "Comptez les comptes à fermer pour un comptable, sachant qu'un compte de la liste centrale ne se ferme qu'une fois, et comparez avec votre prédiction."], "indice": "Slides 15 à 17.", "voir": "Neuf lignes complètes et un nombre de comptes à fermer.", "commit": "TP2"}, {"id": "TP2.2", "titre": "Comparer les trois modèles", "bonus": false, "consigne": ["Dans TP2/comparaison.md, remplissez le tableau avec, pour chaque modèle, deux avantages et deux inconvénients.", "Ajoutez, pour chaque modèle, un effet concret chez GrandArome, avec un fait tiré d'organisation.md.", "Comparez votre tableau avec celui de votre binôme et complétez."], "indice": "Slides 16 et 17.", "voir": "Trois modèles, douze cases remplies et trois faits du dossier.", "commit": "TP2"}, {"id": "TP2.3", "titre": "Choisir et justifier", "bonus": false, "consigne": ["Choisissez un modèle pour les salariés, un pour la coopérative et un pour le cabinet comptable.", "Justifiez avec trois arguments, sur la taille, la structure et un besoin de l'organisation.", "Citez un risque de votre choix et ce que vous prévoyez pour le réduire."], "indice": "Slides 18 et 20.", "voir": "Trois choix, trois arguments liés au dossier et un risque traité.", "commit": "TP2"}, {"id": "TP2.4", "titre": "Répondre à Nadège", "bonus": false, "consigne": ["Votre binôme joue Nadège et demande « Combien me coûte le fait de ne rien changer ? »", "Répondez en nombre de comptes à fermer et en risques, sans montant, puis échangez les rôles.", "Écrivez votre réponse en cinq lignes dans comparaison.md, puis enregistrez avec « Commit changes »."], "indice": "Reprenez le nombre de comptes de TP2.1.", "voir": "Une réponse sans mot technique non expliqué.", "commit": "TP2"}, {"id": "TP2.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Dessinez l'état actuel avec un schéma en texte, avec une ligne par application et une flèche vers l'endroit où vit le compte."], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Reprenez la comparaison pour une multinationale fictive de 30 filiales dans 12 pays, dont certaines sont vendues ou achetées chaque année. Qu'est-ce qui change dans vos inconvénients ?"], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Vous êtes le responsable de la sécurité (CISO) de cette multinationale. Recommandez un modèle en dix lignes, avec la taille, la structure et les besoins."], "indice": "", "voir": "", "commit": "TP2"}, {"id": "TP2.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Le service de connexion central tombe pendant la clôture des comptes. Écrivez le plan de secours en cinq étapes."], "indice": "", "voir": "", "commit": "TP2"}], "rendus": [{"chemin": "TP2/applications.csv", "texte": "application,utilisee_par_un_comptable,ou_sont_les_comptes,modele,qui_ferme_le_compte\nMessagerie,oui,liste centrale du siège,TODO\u0028TP2.1-1),TODO\u0028TP2.1-2)\nPartage de fichiers,oui,liste centrale du siège,TODO\u0028TP2.1-3),TODO\u0028TP2.1-4)\nIntranet,oui,liste centrale du siège,TODO\u0028TP2.1-5),TODO\u0028TP2.1-6)\nFormation en ligne (prestataire),oui,\"liste centrale du siège, le prestataire accepte la connexion de GrandArome\",TODO\u0028TP2.1-7),TODO\u0028TP2.1-8)\nLogiciel comptable,oui,liste propre au logiciel,TODO\u0028TP2.1-9),TODO\u0028TP2.1-10)\nBanque en ligne,oui,liste propre chez la banque,TODO\u0028TP2.1-11),TODO\u0028TP2.1-12)\nNotes de frais,oui,liste propre à l'application,TODO\u0028TP2.1-13),TODO\u0028TP2.1-14)\nVieux logiciel de stock (ne sait pas faire de fédération),non,liste propre au logiciel,TODO\u0028TP2.1-15),TODO\u0028TP2.1-16)\nLogiciel de la coopérative,non,liste propre à la coopérative,TODO\u0028TP2.1-17),TODO\u0028TP2.1-18)\n", "lisible": true, "code": false}, {"chemin": "TP2/comparaison.md", "texte": "# TP2 · Comparaison des modèles\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Comptes à fermer quand un comptable part\n\nMa prédiction : TODO\u0028TP2.1-19). Après comptage : TODO\u0028TP2.1-20).\n\n## Les trois modèles\n\n| Modèle | Avantage 1 | Avantage 2 | Inconvénient 1 | Inconvénient 2 |\n|---|---|---|---|---|\n| centralisé | TODO\u0028TP2.2-1) | TODO\u0028TP2.2-2) | TODO\u0028TP2.2-3) | TODO\u0028TP2.2-4) |\n| décentralisé | TODO\u0028TP2.2-5) | TODO\u0028TP2.2-6) | TODO\u0028TP2.2-7) | TODO\u0028TP2.2-8) |\n| fédéré | TODO\u0028TP2.2-9) | TODO\u0028TP2.2-10) | TODO\u0028TP2.2-11) | TODO\u0028TP2.2-12) |\n\n## Un effet concret chez GrandArome\n\n- centralisé : TODO\u0028TP2.2-13)\n- décentralisé : TODO\u0028TP2.2-14)\n- fédéré : TODO\u0028TP2.2-15)\n\n## Mes choix\n\n- Salariés : TODO\u0028TP2.3-1)\n- Coopérative : TODO\u0028TP2.3-2)\n- Cabinet comptable : TODO\u0028TP2.3-3)\n\n## Mes trois arguments\n\n1. La taille : TODO\u0028TP2.3-4)\n2. La structure : TODO\u0028TP2.3-5)\n3. Un besoin : TODO\u0028TP2.3-6)\n\n## Un risque et ce que je prévois\n\nTODO\u0028TP2.3-7)\n\n## Ma réponse à Nadège : « Combien me coûte le fait de ne rien changer ? »\n\nTODO\u0028TP2.4-1)\nTODO\u0028TP2.4-2)\nTODO\u0028TP2.4-3)\nTODO\u0028TP2.4-4)\nTODO\u0028TP2.4-5)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": [{"chemin": "TP2/organisation.md", "texte": "# GrandArome : ce qu'il faut savoir\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Effectifs\n\n| Où | Personnes |\n|---|---|\n| Siège | 60 |\n| Entrepôt | 25 |\n| Coopérative rachetée | 18 |\n| Cabinet comptable externe | 3 |\n\n## Contraintes et projets\n\n- Le siège tient une liste centrale des comptes (un annuaire), qui sert à la messagerie et au partage de fichiers.\n- L'informatique compte une personne, Thomas, aidée par Léo, stagiaire jusqu'en juin 2027.\n- La coopérative garde ses propres comptes. Elle doit être intégrée à GrandArome au 1er juillet 2027.\n- Le contrat du cabinet comptable peut s'arrêter à la fin de chaque année, avec deux mois de préavis.\n- Le cabinet a son propre service de connexion, avec un compte pour chacun de ses salariés.\n- À la banque en ligne, c'est la directrice financière qui ajoute et retire les accès.\n- Deux applications de plus sont prévues l'an prochain.\n- Une panne de la connexion pendant la clôture des comptes bloquerait les paiements des salaires.\n", "lisible": true, "code": false}]}, {"id": "TP3", "titre": "Qui doit pouvoir faire quoi à la Finance ?", "duree": 95, "debrief": true, "cas": "Nadège a lu votre rapport. Elle veut une règle claire pour chaque poste, un ménage dans les accès et un plan pour que le désordre ne revienne pas.", "controler": null, "avant": [], "etapes": [{"id": "TP3.1", "titre": "Compléter la matrice des rôles", "bonus": false, "consigne": ["Lisez TP3/postes.md.", "Dans TP3/roles.csv, remplissez les trois rôles vides avec « oui » ou « non ».", "En bas de TP3/plan.md, notez deux couples de droits qu'une même personne ne doit pas cumuler, et dites pourquoi."], "indice": "Slide 25.", "voir": "Aucune case vide, et aucun rôle qui contient un de vos deux couples.", "commit": "TP3"}, {"id": "TP3.2", "titre": "Mener la revue des accès", "bonus": false, "consigne": ["Prédisez : combien de lignes faudra-t-il corriger ?", "TP3/acces.csv liste les huit personnes de la direction financière. Les comptes partagés (compta, cabinet) reviennent au TP6, avec l'exigence E4.", "Dans TP3/acces.csv, pour chaque ligne, écrivez « garder », « retirer » ou « désactiver » dans la colonne decision. La liste a été sortie le 30/11/2026.", "« Retirer » : la personne reste, mais ce droit ne va pas avec son poste. « Désactiver » : la personne est partie, son compte est à fermer.", "Écrivez un motif court pour chaque ligne à corriger. Pour une ligne « garder », effacez le TODO du motif.", "Comparez avec votre binôme les lignes où vous n'êtes pas d'accord."], "indice": "Slides 25 et 27.", "voir": "22 décisions, et un motif pour chaque ligne qui n'est pas gardée.", "commit": "TP3"}, {"id": "TP3.3", "titre": "Planifier les quatre processus", "bonus": false, "consigne": ["Dans TP3/plan.md, ouvrez les quatre tableaux, provisioning, déprovisioning, gestion des accès (le changement de poste y va) et revue des accès.", "Pour chaque étape, l'acteur est déjà noté. Notez dans quel délai il agit et quelle trace reste. Proposez un délai, plusieurs réponses conviennent.", "Ajoutez une bonne pratique par processus et ce qu'elle protège."], "indice": "Slides 22 et 27.", "voir": "Quatre tableaux complets, avec un délai et une trace à chaque étape.", "commit": "TP3"}, {"id": "TP3.4", "titre": "Rejouer le cas de Bruno", "bonus": false, "consigne": ["Bruno Tamis était comptable fournisseurs, il est maintenant trésorier. Suivez votre plan pas à pas avec son cas.", "Écrivez sous les tableaux à quelle étape l'ancien droit est retiré, et par qui.", "Si aucune étape ne le fait, ajoutez une ligne au tableau de la gestion des accès, avec l'acteur, le délai et la trace.", "Enregistrez avec « Commit changes »."], "indice": "Slide 22.", "voir": "Une étape précise de votre plan, avec son acteur.", "commit": "TP3"}, {"id": "TP3.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Ajoutez un rôle pour les trois personnes du cabinet comptable externe, avec le moins de droits possible, et justifiez chaque « oui »."], "indice": "", "voir": "", "commit": "TP3"}, {"id": "TP3.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Avec un tableur ou une commande, sortez les comptes sans connexion depuis 90 jours. Notez votre méthode et la liste obtenue."], "indice": "", "voir": "", "commit": "TP3"}, {"id": "TP3.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Vous êtes responsable des identités et des accès (IAM) d'une banque fictive. Réécrivez votre plan pour les conseillers qui voient les comptes des clients. Dites ce que chaque bonne pratique protège."], "indice": "", "voir": "", "commit": "TP3"}, {"id": "TP3.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Écrivez le message que le manager de Bruno aurait dû envoyer le jour du changement de poste."], "indice": "", "voir": "", "commit": "TP3"}], "rendus": [{"chemin": "TP3/roles.csv", "texte": "droit,description,comptabilite-fournisseurs,tresorerie,comptabilite-clients,controle-de-gestion,direction-financiere\nlire-ecritures,consulter les écritures comptables,TODO\u0028TP3.1-1),TODO\u0028TP3.1-8),oui,oui,TODO\u0028TP3.1-15)\nsaisir-facture,saisir une facture fournisseur,TODO\u0028TP3.1-2),TODO\u0028TP3.1-9),non,non,TODO\u0028TP3.1-16)\ncreer-fournisseur,créer un fournisseur,TODO\u0028TP3.1-3),TODO\u0028TP3.1-10),non,non,TODO\u0028TP3.1-17)\nvalider-paiement,valider un paiement,TODO\u0028TP3.1-4),TODO\u0028TP3.1-11),non,non,TODO\u0028TP3.1-18)\nemettre-facture-client,émettre une facture client,TODO\u0028TP3.1-5),TODO\u0028TP3.1-12),oui,non,TODO\u0028TP3.1-19)\nexporter-ecritures,exporter les écritures,TODO\u0028TP3.1-6),TODO\u0028TP3.1-13),non,oui,TODO\u0028TP3.1-20)\ngerer-budget,modifier le budget,TODO\u0028TP3.1-7),TODO\u0028TP3.1-14),non,oui,TODO\u0028TP3.1-21)\n", "lisible": true, "code": false}, {"chemin": "TP3/acces.csv", "texte": "personne,poste_actuel,date_depart,droit,derniere_connexion,decision,motif\nNadège Moulin,direction-financiere,,lire-ecritures,27/11/2026,TODO\u0028TP3.2-1),TODO\u0028TP3.2-2)\nNadège Moulin,direction-financiere,,exporter-ecritures,27/11/2026,TODO\u0028TP3.2-3),TODO\u0028TP3.2-4)\nNadège Moulin,direction-financiere,,gerer-budget,27/11/2026,TODO\u0028TP3.2-5),TODO\u0028TP3.2-6)\nBruno Tamis,tresorerie,,lire-ecritures,30/11/2026,TODO\u0028TP3.2-7),TODO\u0028TP3.2-8)\nBruno Tamis,tresorerie,,saisir-facture,30/11/2026,TODO\u0028TP3.2-9),TODO\u0028TP3.2-10)\nBruno Tamis,tresorerie,,creer-fournisseur,30/11/2026,TODO\u0028TP3.2-11),TODO\u0028TP3.2-12)\nBruno Tamis,tresorerie,,valider-paiement,30/11/2026,TODO\u0028TP3.2-13),TODO\u0028TP3.2-14)\nSamir Dosette,comptabilite-fournisseurs,,lire-ecritures,30/11/2026,TODO\u0028TP3.2-15),TODO\u0028TP3.2-16)\nSamir Dosette,comptabilite-fournisseurs,,saisir-facture,30/11/2026,TODO\u0028TP3.2-17),TODO\u0028TP3.2-18)\nSamir Dosette,comptabilite-fournisseurs,,creer-fournisseur,30/11/2026,TODO\u0028TP3.2-19),TODO\u0028TP3.2-20)\nColette Filtre,comptabilite-clients,,lire-ecritures,28/11/2026,TODO\u0028TP3.2-21),TODO\u0028TP3.2-22)\nColette Filtre,comptabilite-clients,,emettre-facture-client,28/11/2026,TODO\u0028TP3.2-23),TODO\u0028TP3.2-24)\nPaula Mouture,controle-de-gestion,,lire-ecritures,26/11/2026,TODO\u0028TP3.2-25),TODO\u0028TP3.2-26)\nPaula Mouture,controle-de-gestion,,exporter-ecritures,26/11/2026,TODO\u0028TP3.2-27),TODO\u0028TP3.2-28)\nPaula Mouture,controle-de-gestion,,gerer-budget,26/11/2026,TODO\u0028TP3.2-29),TODO\u0028TP3.2-30)\nAgnès Crema,controle-de-gestion,,lire-ecritures,15/01/2026,TODO\u0028TP3.2-31),TODO\u0028TP3.2-32)\nAgnès Crema,controle-de-gestion,,exporter-ecritures,15/01/2026,TODO\u0028TP3.2-33),TODO\u0028TP3.2-34)\nMarius Moka,comptabilite-clients,,lire-ecritures,24/11/2026,TODO\u0028TP3.2-35),TODO\u0028TP3.2-36)\nMarius Moka,comptabilite-clients,,emettre-facture-client,24/11/2026,TODO\u0028TP3.2-37),TODO\u0028TP3.2-38)\nHugo Soucoupe,comptabilite-fournisseurs,30/09/2026,lire-ecritures,14/10/2026,TODO\u0028TP3.2-39),TODO\u0028TP3.2-40)\nHugo Soucoupe,comptabilite-fournisseurs,30/09/2026,saisir-facture,14/10/2026,TODO\u0028TP3.2-41),TODO\u0028TP3.2-42)\nHugo Soucoupe,comptabilite-fournisseurs,30/09/2026,creer-fournisseur,14/10/2026,TODO\u0028TP3.2-43),TODO\u0028TP3.2-44)\n", "lisible": true, "code": false}, {"chemin": "TP3/plan.md", "texte": "# TP3 · Les quatre processus\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\nLignes à corriger : ma prédiction est TODO\u0028TP3.2-45).\n\n## Provisioning (arrivée)\n\n| Étape | Qui agit | Délai | Trace qui reste |\n|---|---|---|---|\n| Les RH annoncent l'arrivée et le poste | RH | TODO\u0028TP3.3-1) | TODO\u0028TP3.3-2) |\n| Le manager demande le rôle du poste | manager | TODO\u0028TP3.3-3) | TODO\u0028TP3.3-4) |\n| Le propriétaire de l'application accepte | propriétaire de l'application | TODO\u0028TP3.3-5) | TODO\u0028TP3.3-6) |\n| L'informatique crée le compte et donne le rôle | informatique | TODO\u0028TP3.3-7) | TODO\u0028TP3.3-8) |\n\nBonne pratique : TODO\u0028TP3.3-9)\nCe qu'elle protège : TODO\u0028TP3.3-10)\n\n## Déprovisioning (départ)\n\n| Étape | Qui agit | Délai | Trace qui reste |\n|---|---|---|---|\n| Les RH annoncent le départ et sa date | RH | TODO\u0028TP3.3-11) | TODO\u0028TP3.3-12) |\n| L'informatique désactive le compte et ferme les sessions | informatique | TODO\u0028TP3.3-13) | TODO\u0028TP3.3-14) |\n| Le manager reprend les dossiers | manager | TODO\u0028TP3.3-15) | TODO\u0028TP3.3-16) |\n| L'informatique supprime le compte | informatique | TODO\u0028TP3.3-17) | TODO\u0028TP3.3-18) |\n\nBonne pratique : TODO\u0028TP3.3-19)\nCe qu'elle protège : TODO\u0028TP3.3-20)\n\n## Gestion des accès (changement de poste)\n\n| Étape | Qui agit | Délai | Trace qui reste |\n|---|---|---|---|\n| Le manager annonce le nouveau poste | manager | TODO\u0028TP3.3-21) | TODO\u0028TP3.3-22) |\n| Le manager demande les nouveaux droits | manager | TODO\u0028TP3.3-23) | TODO\u0028TP3.3-24) |\n| Le propriétaire de l'application accepte | propriétaire de l'application | TODO\u0028TP3.3-25) | TODO\u0028TP3.3-26) |\n| L'informatique ajoute les nouveaux droits | informatique | TODO\u0028TP3.3-27) | TODO\u0028TP3.3-28) |\n\nBonne pratique : TODO\u0028TP3.3-29)\nCe qu'elle protège : TODO\u0028TP3.3-30)\n\n## Revue des accès\n\n| Étape | Qui agit | Délai | Trace qui reste |\n|---|---|---|---|\n| L'informatique sort la liste des comptes et des droits | informatique | TODO\u0028TP3.3-31) | TODO\u0028TP3.3-32) |\n| Le propriétaire décide ligne par ligne | propriétaire de l'application | TODO\u0028TP3.3-33) | TODO\u0028TP3.3-34) |\n| L'informatique applique les décisions | informatique | TODO\u0028TP3.3-35) | TODO\u0028TP3.3-36) |\n\nBonne pratique : TODO\u0028TP3.3-37)\nCe qu'elle protège : TODO\u0028TP3.3-38)\n\n## Le cas de Bruno\n\nL'ancien droit est retiré à l'étape TODO\u0028TP3.4-1), par TODO\u0028TP3.4-2).\n\n## Deux couples de droits à ne pas cumuler\n\n| Premier droit | Second droit | Pourquoi |\n|---|---|---|\n| TODO\u0028TP3.1-22) | TODO\u0028TP3.1-23) | TODO\u0028TP3.1-24) |\n| TODO\u0028TP3.1-25) | TODO\u0028TP3.1-26) | TODO\u0028TP3.1-27) |\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": [{"chemin": "TP3/postes.md", "texte": "# Ce que fait chaque poste\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## comptabilite-fournisseurs\n\nReçoit les factures des fournisseurs, les saisit et crée la fiche d'un nouveau fournisseur. Lit les écritures. Ne touche pas aux paiements.\n\n## tresorerie\n\nLit les écritures et valide les paiements. Ne saisit pas les factures et ne crée pas de fournisseur.\n\n## comptabilite-clients\n\nEnvoie les factures aux clients et lit les écritures.\n\n## controle-de-gestion\n\nLit et exporte les écritures, tient le budget. Une personne vient en renfort et ne se connecte qu'à la clôture annuelle, en janvier.\n\n## direction-financiere\n\nLit et exporte les écritures, décide du budget. Ne saisit rien et ne valide aucun paiement.\n\n", "lisible": true, "code": false}]}, {"id": "TP4", "titre": "Une seule connexion pour Compta et Trésorerie", "duree": 85, "debrief": true, "cas": "Nadège accepte un essai. Deux applications de démonstration, Compta et Trésorerie, passent sur une connexion unique. Les droits de chacun viennent de votre matrice. Le realm grandarome contient déjà les groupes comptabilite-fournisseurs et tresorerie, deux rôles et quatre comptes. L'application Compta est déjà branchée.", "controler": null, "avant": [], "etapes": [{"id": "TP4.1", "titre": "Démarrer Keycloak", "bonus": false, "consigne": ["Ouvrez un Codespace, c'est-à-dire un ordinateur Linux dans le navigateur, avec Docker déjà installé : sur la page de votre dépôt, cliquez sur « Code », onglet « Codespaces », « Create codespace on main ».", "Secours, si le Codespace ne s'ouvre pas : installez la VM du lab avec la fiche installation-vm.md. Connectez-vous depuis votre ordinateur avec `ssh -L 8080:localhost:8080 identifiant@adresse-de-la-vm`, puis tapez `git clone` suivi de l'adresse de votre dépôt, et `cd` suivi du nom de son dossier.", "Dans le terminal (en bas du Codespace, ou celui connecté à la VM), tapez `cd iam`, puis `docker compose up -d`. Docker lance les deux programmes, Keycloak et le serveur web.", "Ouvrez la page d'accueil. Dans le Codespace, onglet « Ports », port 8080, « Open in Browser ». Avec la VM, tapez `http://localhost:8080` dans le navigateur de votre ordinateur.", "Cliquez sur « Console d'administration de Keycloak » et connectez-vous avec le compte de la console écrit dans iam/comptes-de-test.md. Cliquez sur « Manage realms », puis sur `grandarome`."], "indice": "Le premier démarrage prend une à deux minutes. La page se recharge toute seule.", "voir": "Le nom grandarome s'affiche en haut du menu.", "commit": "TP4"}, {"id": "TP4.2", "titre": "Donner des droits par groupe", "bonus": false, "consigne": ["Créez le rôle `valider-paiement` avec « Realm roles », « Create role », « Role name », « Save ».", "Donnez ce rôle au groupe `tresorerie` : « Groups », `tresorerie`, onglet « Role mapping », « Assign role », « Realm roles », cochez `valider-paiement`, « Assign ».", "Créez le compte `sdosette` de Samir Dosette avec « Users », « Add user ». Remplissez « Username », « Email » (en `@grandarome.example`), « First name » et « Last name », puis « Create ».", "Dans l'onglet « Credentials », cliquez sur « Set password ». Donnez-lui le mot de passe fictif de iam/comptes-de-test.md, mettez « Temporary » sur Off, puis « Save » et « Save password ».", "Ajoutez Samir à son groupe : onglet « Groups », « Join Group », cochez `comptabilite-fournisseurs`, « Join ».", "Bruno (`btamis`) a changé de poste. Dans son onglet « Groups », cliquez sur « Leave » à la ligne de `comptabilite-fournisseurs` et confirmez, puis faites-le entrer dans `tresorerie`."], "indice": "Slides 22, 24 et 34.", "voir": "Samir et Bruno sont chacun dans un seul groupe.", "commit": "TP4"}, {"id": "TP4.3", "titre": "Brancher une application au SSO", "bonus": false, "consigne": ["Créez le client de Trésorerie : « Clients », « Create client », « Client ID » `tresorerie`, puis « Next » deux fois en gardant les réglages proposés.", "Sur la page d'accueil, faites un clic droit sur le lien « Trésorerie » et copiez son adresse. Collez-la dans « Valid redirect URIs » (l'adresse où Keycloak a le droit de renvoyer la personne après connexion), ajoutez `/*` à la fin, puis « Save ».", "Dans iam/apps/tresorerie/config.json, remplacez `TODO\u0028tp4-realm)` et `TODO\u0028tp4-client)`, sur le modèle de iam/apps/compta/config.json. Avec la VM, modifiez le fichier sur GitHub avec le crayon, puis tapez `git pull` dans la VM.", "Prédisez : quels boutons seront actifs pour Bruno dans Trésorerie ? Écrivez-le dans TP4/rendu.md.", "Depuis la page d'accueil, cliquez sur « Compta » et connectez-vous avec `btamis`, puis revenez à la page d'accueil et ouvrez « Trésorerie ».", "Notez les boutons actifs et les boutons grisés dans chaque application. Cliquez sur « Se déconnecter » et refaites l'essai avec `sdosette`."], "indice": "Si vous lisez « Invalid parameter: redirect_uri », comparez l'adresse de l'application et celle du client. Si vous lisez « Client not found. », vérifiez config.json.", "voir": "Trésorerie s'ouvre sans redemander le mot de passe, et « Valider un paiement » n'est actif que pour Bruno.", "commit": "TP4"}, {"id": "TP4.4", "titre": "Exporter la configuration", "bonus": false, "consigne": ["Dans « Realm settings », ouvrez le menu « Action », puis « Partial export ». Activez « Include groups and roles » et « Include clients », puis « Export ».", "Placez le fichier téléchargé dans TP4/ sous le nom realm-export.json. Dans le Codespace, faites-le glisser sur le dossier TP4.", "Dans TP4/rendu.md, expliquez en trois phrases ce que le SSO change pour Nadège.", "Enregistrez dans GitHub. Dans le Codespace, tapez `cd ..`, `git add -A`, `git commit -m \"TP4\"`, puis `git push`. Avec la VM, déposez l'export sur GitHub avec « Add file », « Upload files », dans TP4, et modifiez TP4/rendu.md avec le crayon."], "indice": "L'aide-mémoire, partie « Git », reprend ces commandes. Ouvrez l'export et cherchez valider-paiement.", "voir": "Le fichier contient votre rôle et votre client, sans aucun mot de passe.", "commit": "TP4"}, {"id": "TP4.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Lisez iam/compose.yaml et expliquez en une ligne le rôle de chaque service."], "indice": "", "voir": "", "commit": "TP4"}, {"id": "TP4.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Créez un groupe pour le cabinet comptable externe, avec le seul rôle lire-ecritures, et un compte de test. Vérifiez dans Compta."], "indice": "", "voir": "", "commit": "TP4"}, {"id": "TP4.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Ouvrez l'écran « Mon jeton » de Compta avec Bruno, puis avec Samir. Relevez l'émetteur, les rôles et la durée de vie, et expliquez la différence."], "indice": "", "voir": "", "commit": "TP4"}, {"id": "TP4.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Dites quelles informations manquent dans l'export pour reconstruire tout l'environnement, et pourquoi c'est une bonne chose."], "indice": "", "voir": "", "commit": "TP4"}], "rendus": [{"chemin": "TP4/rendu.md", "texte": "# TP4 · Une seule connexion\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Ma prédiction pour Bruno dans Trésorerie\n\nTODO\u0028TP4.3-9)\n\n## Ce que j'ai vu\n\n| Application | Bouton | Bruno (btamis) | Samir (sdosette) |\n|---|---|---|---|\n| Compta | Lire les écritures | TODO\u0028TP4.3-1) | TODO\u0028TP4.3-2) |\n| Compta | Créer un fournisseur | TODO\u0028TP4.3-3) | TODO\u0028TP4.3-4) |\n| Trésorerie | Voir les écritures | TODO\u0028TP4.3-5) | TODO\u0028TP4.3-6) |\n| Trésorerie | Valider un paiement | TODO\u0028TP4.3-7) | TODO\u0028TP4.3-8) |\n\n## Ce que le SSO change pour Nadège, en trois phrases\n\nTODO\u0028TP4.4-1)\nTODO\u0028TP4.4-2)\nTODO\u0028TP4.4-3)\n", "lisible": true, "code": false}, {"chemin": "TP4/realm-export.json", "texte": null, "lisible": true, "code": false}, {"chemin": "iam/apps/tresorerie/config.json", "texte": "{\n  \"realm\": \"TODO\u0028tp4-realm)\",\n  \"client\": \"TODO\u0028tp4-client)\"\n}\n", "lisible": true, "code": true}], "controle": null, "vidable": false, "donnees": []}, {"id": "TP5", "titre": "Une deuxième preuve, un départ et un plan", "duree": 100, "debrief": true, "cas": "L'essai a plu à Nadège. Elle veut protéger son propre compte, fermer celui d'Hugo Soucoupe, dont l'alternance est finie, et recevoir un plan pour tout le monde.", "controler": null, "avant": ["Pour redémarrer, ouvrez votre Codespace. Avec la VM, reconnectez-vous avec la commande `ssh` du TP4.1, puis tapez `cd` suivi du nom de votre dossier.", "Dans les deux cas, tapez `git pull` (il récupère ce que vous avez modifié sur le site de GitHub), puis `cd iam` et `docker compose up -d`.", "Si votre TP4 n'est pas terminé ou si votre Codespace a disparu (créez-en alors un comme au TP4.1), suivez TP5/reprise.md."], "etapes": [{"id": "TP5.1", "titre": "Imposer un code TOTP", "bonus": false, "consigne": ["Dans la console, ouvrez « Users », `nmoulin`, onglet « Details ». Dans « Required user actions », choisissez « Configure OTP », puis « Save ».", "Dans un autre onglet, ouvrez Compta, cliquez sur « Se déconnecter » si un compte est encore connecté, puis connectez-vous avec `nmoulin`.", "Scannez le QR code avec une application comme FreeOTP, Google Authenticator ou Microsoft Authenticator, entrez le code dans « One-time code », puis « Submit ».", "Sans téléphone, cliquez sur « Unable to scan? » et copiez le code affiché. Dans un terminal du dossier iam, tapez `python3 outils/code_totp.py`, collez le code, puis Entrée. Recopiez le code à 6 chiffres. Laissez ce programme ouvert, la touche Entrée donne le code actuel. Ce programme sert seulement à l'essai.", "Cliquez sur « Se déconnecter ». Prédisez à voix haute : qu'est-ce qui sera demandé ? Reconnectez-vous. Un code ne sert qu'une fois, attendez le suivant s'il est refusé.", "Ouvrez « Authentication », onglet « Required actions », et activez « Set as default action » à la ligne « Configure OTP ». Écrivez dans TP5/rendu.md qui sera concerné."], "indice": "Slide 37.", "voir": "À la deuxième connexion, Keycloak demande le mot de passe, puis un code.", "commit": "TP5"}, {"id": "TP5.2", "titre": "Fermer un compte", "bonus": false, "consigne": ["Dans un autre onglet, ouvrez Compta, cliquez sur « Se déconnecter » si un compte est encore connecté, connectez-vous avec `hsoucoupe` et laissez la page ouverte.", "Prédisez : qu'affichera cette page après la fermeture du compte ? Écrivez-le dans TP5/rendu.md.", "Dans la console, ouvrez « Users », `hsoucoupe`. Passez « Enabled » à « Disabled », puis confirmez avec « Disable ».", "Ouvrez l'onglet « Sessions », cliquez sur « Logout all sessions », puis « Confirm ».", "Rechargez la page de Compta, puis essayez de vous reconnecter. Notez ce que vous voyez dans TP5/rendu.md, « Ce que j'ai vu »."], "indice": "Regardez l'onglet « Sessions » et ce qui change quand vous rechargez la page.", "voir": "La nouvelle connexion est refusée avec « Account is disabled, contact your administrator. »", "commit": "TP5"}, {"id": "TP5.3", "titre": "Comparer les quatre briques", "bonus": false, "consigne": ["Lisez TP5/contraintes.md. La première ligne de TP5/briques.csv est un exemple pris dans un théâtre, laissez-la.", "Dans TP5/briques.csv, remplissez une ligne par brique (annuaire, SSO, MFA, provisioning), avec le besoin couvert, la facilité pour les utilisateurs, ce qu'elle protège et sa limite.", "Dans la colonne decision, écrivez « maintenant », « plus tard » ou « non », avec une raison."], "indice": "Slides 13 et 40.", "voir": "Quatre lignes complètes, et chaque raison cite une contrainte du dossier.", "commit": "TP5"}, {"id": "TP5.4", "titre": "Planifier la mise en place", "bonus": false, "consigne": ["Dans TP5/plan.md, écrivez trois étapes dans l'ordre, avec un groupe pilote, une durée et un responsable.", "Pour chaque étape, ajoutez un critère pour continuer et un retour en arrière.", "Écrivez ce que vous prévoyez pour aider les utilisateurs, y compris une personne sans téléphone, et pour protéger les données pendant le changement.", "Demandez à votre binôme de vous montrer son plan, puis dites-lui une chose à corriger.", "Enregistrez dans GitHub. Dans le Codespace, tapez `cd ..` si vous êtes dans iam, puis `git add -A`, `git commit -m \"TP5\"` et `git push`. Avec la VM, modifiez les fichiers sur GitHub avec le crayon."], "indice": "Slide 41.", "voir": "Trois étapes complètes, et une réponse pour une personne sans téléphone.", "commit": "TP5"}, {"id": "TP5.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Dans « Authentication », « Policies », « Password policy », cliquez sur « Add policy », choisissez « Minimum length », puis « Save ». Prenez la longueur dans le guide de la CNIL ou du NIST, citez votre source, et testez avec un nouveau compte."], "indice": "", "voir": "", "commit": "TP5"}, {"id": "TP5.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Dans « Realm settings », « Security defenses », « Brute force detection », mettez « Brute Force Mode » sur « Lockout temporarily » et « Max login failures » sur 3, puis « Save ». Tapez trois mots de passe faux avec un compte de test, puis le bon, et notez le message affiché."], "indice": "", "voir": "", "commit": "TP5"}, {"id": "TP5.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Écrivez les deux demandes SCIM qui créent Samir puis ferment son compte. Dites quelle brique les enverrait."], "indice": "", "voir": "", "commit": "TP5"}, {"id": "TP5.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Refaites la comparaison et le plan pour une entreprise fictive de commerce en ligne, avec 60 salariés et 200 000 clients. Séparez les comptes des salariés et ceux des clients."], "indice": "", "voir": "", "commit": "TP5"}], "rendus": [{"chemin": "TP5/rendu.md", "texte": "# TP5 · Deuxième preuve et départ\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Qui sera concerné par « Set as default action » ?\n\nTODO\u0028TP5.1-1)\n\n## Ma prédiction : la page ouverte d'Hugo après la fermeture\n\nTODO\u0028TP5.2-1)\n\n## Ce que j'ai vu\n\nTODO\u0028TP5.2-2)\n", "lisible": true, "code": false}, {"chemin": "TP5/briques.csv", "texte": "brique,besoin_couvert,facilite_utilisateurs,ce_qu_elle_protege,limite,decision,raison\nexemple : un coffre à mots de passe (un logiciel qui les garde) au théâtre,les mots de passe notés sur papier,\"un seul mot de passe à retenir, avec une prise en main à prévoir\",les applications qui ne savent pas faire de SSO,qui ouvre le coffre lit tous les mots de passe,plus tard,\"un seul informaticien, qui commence par les comptes partagés\"\nannuaire,TODO\u0028TP5.3-1),TODO\u0028TP5.3-2),TODO\u0028TP5.3-3),TODO\u0028TP5.3-4),TODO\u0028TP5.3-5),TODO\u0028TP5.3-6)\nSSO,TODO\u0028TP5.3-7),TODO\u0028TP5.3-8),TODO\u0028TP5.3-9),TODO\u0028TP5.3-10),TODO\u0028TP5.3-11),TODO\u0028TP5.3-12)\nMFA,TODO\u0028TP5.3-13),TODO\u0028TP5.3-14),TODO\u0028TP5.3-15),TODO\u0028TP5.3-16),TODO\u0028TP5.3-17),TODO\u0028TP5.3-18)\nprovisioning,TODO\u0028TP5.3-19),TODO\u0028TP5.3-20),TODO\u0028TP5.3-21),TODO\u0028TP5.3-22),TODO\u0028TP5.3-23),TODO\u0028TP5.3-24)\n", "lisible": true, "code": false}, {"chemin": "TP5/plan.md", "texte": "# TP5 · Plan de mise en place\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Étape 1 : TODO\u0028TP5.4-1)\n\n- Groupe pilote : TODO\u0028TP5.4-2)\n- Durée : TODO\u0028TP5.4-3)\n- Responsable : TODO\u0028TP5.4-4)\n- Critère pour continuer : TODO\u0028TP5.4-5)\n- Retour en arrière : TODO\u0028TP5.4-6)\n\n## Étape 2 : TODO\u0028TP5.4-7)\n\n- Groupe pilote : TODO\u0028TP5.4-8)\n- Durée : TODO\u0028TP5.4-9)\n- Responsable : TODO\u0028TP5.4-10)\n- Critère pour continuer : TODO\u0028TP5.4-11)\n- Retour en arrière : TODO\u0028TP5.4-12)\n\n## Étape 3 : TODO\u0028TP5.4-13)\n\n- Groupe pilote : TODO\u0028TP5.4-14)\n- Durée : TODO\u0028TP5.4-15)\n- Responsable : TODO\u0028TP5.4-16)\n- Critère pour continuer : TODO\u0028TP5.4-17)\n- Retour en arrière : TODO\u0028TP5.4-18)\n\n## Aider les utilisateurs, y compris sans téléphone\n\nTODO\u0028TP5.4-19)\n\n## Protéger les données pendant le changement\n\nTODO\u0028TP5.4-20)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": [{"chemin": "TP5/contraintes.md", "texte": "# Ce qui est accepté ou refusé\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n- Karim Caisse : « Mes équipes refusent d'installer quoi que ce soit du travail sur leur téléphone personnel. »\n- Nadège Moulin : « Le budget de cette année paie au plus quelques boîtiers ou clés de sécurité, et aucune licence de logiciel. »\n- Thomas : « Les accès de la direction financière doivent être protégés dans six semaines, avant la clôture. Je suis seul avec Léo. »\n- Le vieux logiciel de stock ne sait pas faire de SSO et ne sera pas remplacé avant deux ans.\n- La liste centrale du siège existe déjà.\n- Léo part en juin 2027.\n", "lisible": true, "code": false}, {"chemin": "TP5/reprise.md", "texte": "# Repartir d'un TP4 terminé\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\nÀ suivre seulement si votre TP4 n'est pas terminé, ou si votre Codespace a disparu.\n\n1. Demandez au formateur les deux fichiers donnés au débrief du TP4 : `grandarome-realm.json` et `config.json`.\n2. Placez `grandarome-realm.json` dans `iam/reprise/` et `config.json` dans `iam/apps/tresorerie/`. Avec la VM, déposez-les sur GitHub avec « Add file », « Upload files », puis tapez `git pull` dans la VM.\n3. Dans le dossier `iam`, tapez ces deux commandes. La première efface vos réglages de Keycloak.\n\n```\ndocker compose down -v\nREALM=./reprise/grandarome-realm.json docker compose up -d\n```\n\nVous retrouvez le rôle `valider-paiement`, le compte de Samir et le client `tresorerie`.\nVotre export `TP4/realm-export.json` ne convient pas ici : il ne contient pas les comptes.\n", "lisible": true, "code": false}]}, {"id": "TP6", "titre": "Le plan d'audit de Nadège", "duree": 95, "debrief": true, "cas": "Un auditeur viendra vérifier la direction financière. Vous êtes délégué à la protection des données (DPO) de GrandArome. Odile Grain, responsable qualité, vous aide et refuse toute affirmation sans preuve. Prenez aussi vos rendus des TP1 à TP5.", "controler": null, "avant": [], "etapes": [{"id": "TP6.1", "titre": "Classer les exigences", "bonus": false, "consigne": ["Dans TP6/exigences.csv, écrivez dans la colonne nature « obligation », « norme » ou « recommandation ».", "Dans la colonne priorite, donnez une note de 1 à 3 en pensant aux risques du TP1, 3 voulant dire « à traiter d'abord ».", "Prédisez : combien d'exigences pourrez-vous prouver aujourd'hui ? Écrivez-le en bas de TP6/plan-audit.md."], "indice": "Slides 43, 44 et 45.", "voir": "Huit natures, huit priorités et une prédiction.", "commit": "TP6"}, {"id": "TP6.2", "titre": "Relier chaque exigence à une preuve", "bonus": false, "consigne": ["Pour chaque exigence, écrivez la preuve attendue. Pour E4, vérifiez les comptes compta et cabinet de TP1/comptes.csv.", "Cherchez-la dans vos rendus, par exemple la revue du TP3, l'export de Keycloak du TP4 ou vos essais du TP5.", "Remplissez ou_la_trouver et etat (« trouvée » ou « manquante »). Si la preuve manque, écrivez « nulle part » dans ou_la_trouver.", "Comparez le total avec votre prédiction."], "indice": "Slide 46. Dans l'export, eventsEnabled indique si les connexions sont enregistrées.", "voir": "Huit preuves décrites, chacune trouvée avec un nom de fichier, ou manquante.", "commit": "TP6"}, {"id": "TP6.3", "titre": "Rédiger le plan d'audit", "bonus": false, "consigne": ["Dans TP6/plan-audit.md, écrivez le périmètre en deux phrases.", "Remplissez les trois tableaux, politiques, technologies et processus, avec quoi vérifier, comment et avec qui.", "Pour chaque preuve manquante, écrivez une action corrective, un responsable, une date et une vérification.", "Remplissez au moins deux lignes du calendrier des audits sur douze mois, et effacez les TODO des autres.", "Enregistrez avec « Commit changes »."], "indice": "Slides 48 et 49.", "voir": "Trois tableaux d'au moins deux lignes, une action par preuve manquante et au moins deux dates d'audit dans l'année.", "commit": "TP6"}, {"id": "TP6.4", "titre": "Échanger une relecture avec un autre binôme", "bonus": false, "consigne": ["Le formateur vous donne l'adresse du dépôt d'une personne d'un autre binôme, qui relit le vôtre en retour. S'il reste une personne seule, elle relit le dépôt de démonstration gestion-des-identites-demo, dont le formateur donne aussi l'adresse.", "Jouez Odile. Dans TP6/relecture.md de votre dépôt, répondez aux cinq questions sur son plan, puis enregistrez avec « Commit changes ».", "Quand votre relecteur a enregistré, lisez ses remarques dans TP6/relecture.md de son dépôt, corrigez votre plan, puis enregistrez avec « Commit changes ». S'il n'a pas fini, relisez en attendant le dépôt de démonstration."], "indice": "Ouvrez vraiment les fichiers cités comme preuves.", "voir": "Cinq réponses, et une correction dans votre plan.", "commit": "TP6"}, {"id": "TP6.B1", "titre": "Bonus 1", "bonus": true, "consigne": ["Cherchez sur Légifrance si la loi française qui applique la directive NIS 2 est promulguée. Écrivez votre source, sa date, et une exigence à ajouter au tableau."], "indice": "", "voir": "", "commit": "TP6"}, {"id": "TP6.B2", "titre": "Bonus 2", "bonus": true, "consigne": ["Dans Keycloak, « Realm settings », « Events », « User events settings », activez « Save events ». Ratez une connexion exprès, retrouvez-la dans le menu « Events » et dites quelle exigence elle prouve."], "indice": "", "voir": "", "commit": "TP6"}, {"id": "TP6.B3", "titre": "Bonus 3", "bonus": true, "consigne": ["Le compte d'Hugo a servi après son départ, et les noms et courriels des contacts chez les fournisseurs ont été copiés. Écrivez les actions des 72 premières heures."], "indice": "", "voir": "", "commit": "TP6"}, {"id": "TP6.B4", "titre": "Bonus 4", "bonus": true, "consigne": ["Proposez trois chiffres à suivre chaque mois pour Nadège, par exemple le délai entre un départ et la fermeture du compte. Donnez une cible pour chacun."], "indice": "", "voir": "", "commit": "TP6"}], "rendus": [{"chemin": "TP6/exigences.csv", "texte": "id,exigence,texte_source,nature,priorite,preuve_attendue,ou_la_trouver,etat\nE1,Chacun n'accède qu'aux données nécessaires à son travail,\"RGPD, articles 5 (minimisation) et 32 (sécurité)\",TODO\u0028TP6.1-1),TODO\u0028TP6.1-2),TODO\u0028TP6.2-1),TODO\u0028TP6.2-2),TODO\u0028TP6.2-3)\nE2,GrandArome peut montrer ce qu'elle fait pour protéger les accès,\"RGPD, article 5 (capacité de démontrer)\",TODO\u0028TP6.1-3),TODO\u0028TP6.1-4),TODO\u0028TP6.2-4),TODO\u0028TP6.2-5),TODO\u0028TP6.2-6)\nE3,\"Une violation de données est signalée dans les 72 heures si possible, et toujours notée\",\"RGPD, article 33\",TODO\u0028TP6.1-5),TODO\u0028TP6.1-6),TODO\u0028TP6.2-7),TODO\u0028TP6.2-8),TODO\u0028TP6.2-9)\nE4,Chaque personne a son propre identifiant,\"CNIL, guide de la sécurité des données personnelles\",TODO\u0028TP6.1-7),TODO\u0028TP6.1-8),TODO\u0028TP6.2-10),TODO\u0028TP6.2-11),TODO\u0028TP6.2-12)\nE5,\"Les droits sont revus au moins une fois par an, avec les métiers\",\"CNIL, guide de la sécurité des données personnelles\",TODO\u0028TP6.1-9),TODO\u0028TP6.1-10),TODO\u0028TP6.2-13),TODO\u0028TP6.2-14),TODO\u0028TP6.2-15)\nE6,Les connexions sont enregistrées et gardées de six mois à un an,\"CNIL, guide de la sécurité des données personnelles\",TODO\u0028TP6.1-11),TODO\u0028TP6.1-12),TODO\u0028TP6.2-16),TODO\u0028TP6.2-17),TODO\u0028TP6.2-18)\nE7,\"Les droits d'accès sont donnés, modifiés et retirés selon une règle écrite\",\"ISO/IEC 27001, annexe A (droits d'accès)\",TODO\u0028TP6.1-13),TODO\u0028TP6.1-14),TODO\u0028TP6.2-19),TODO\u0028TP6.2-20),TODO\u0028TP6.2-21)\nE8,\"Une connexion sensible demande une deuxième preuve, et un mot de passe utilisé seul a au moins 15 caractères\",\"NIST SP 800-63B, révision 4\",TODO\u0028TP6.1-15),TODO\u0028TP6.1-16),TODO\u0028TP6.2-22),TODO\u0028TP6.2-23),TODO\u0028TP6.2-24)\n", "lisible": true, "code": false}, {"chemin": "TP6/plan-audit.md", "texte": "# TP6 · Plan d'audit de la direction financière\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\n## Périmètre\n\nTODO\u0028TP6.3-1)\nTODO\u0028TP6.3-2)\n\n## Politiques\n\n| Quoi vérifier | Comment | Avec qui |\n|---|---|---|\n| TODO\u0028TP6.3-3) | TODO\u0028TP6.3-4) | TODO\u0028TP6.3-5) |\n| TODO\u0028TP6.3-6) | TODO\u0028TP6.3-7) | TODO\u0028TP6.3-8) |\n\n## Technologies\n\n| Quoi vérifier | Comment | Avec qui |\n|---|---|---|\n| TODO\u0028TP6.3-9) | TODO\u0028TP6.3-10) | TODO\u0028TP6.3-11) |\n| TODO\u0028TP6.3-12) | TODO\u0028TP6.3-13) | TODO\u0028TP6.3-14) |\n\n## Processus\n\n| Quoi vérifier | Comment | Avec qui |\n|---|---|---|\n| TODO\u0028TP6.3-15) | TODO\u0028TP6.3-16) | TODO\u0028TP6.3-17) |\n| TODO\u0028TP6.3-18) | TODO\u0028TP6.3-19) | TODO\u0028TP6.3-20) |\n\n## Actions correctives\n\nSelon vos preuves manquantes, ajoutez des lignes, ou laissez-en vides en effaçant leurs TODO.\n\n| Exigence | Action | Responsable | Date | Vérification |\n|---|---|---|---|---|\n| TODO\u0028TP6.3-21) | TODO\u0028TP6.3-22) | TODO\u0028TP6.3-23) | TODO\u0028TP6.3-24) | TODO\u0028TP6.3-25) |\n| TODO\u0028TP6.3-26) | TODO\u0028TP6.3-27) | TODO\u0028TP6.3-28) | TODO\u0028TP6.3-29) | TODO\u0028TP6.3-30) |\n| TODO\u0028TP6.3-31) | TODO\u0028TP6.3-32) | TODO\u0028TP6.3-33) | TODO\u0028TP6.3-34) | TODO\u0028TP6.3-35) |\n| TODO\u0028TP6.3-36) | TODO\u0028TP6.3-37) | TODO\u0028TP6.3-38) | TODO\u0028TP6.3-39) | TODO\u0028TP6.3-40) |\n| TODO\u0028TP6.3-41) | TODO\u0028TP6.3-42) | TODO\u0028TP6.3-43) | TODO\u0028TP6.3-44) | TODO\u0028TP6.3-45) |\n| TODO\u0028TP6.3-46) | TODO\u0028TP6.3-47) | TODO\u0028TP6.3-48) | TODO\u0028TP6.3-49) | TODO\u0028TP6.3-50) |\n\n## Calendrier sur douze mois\n\n| Quand | Quel audit |\n|---|---|\n| TODO\u0028TP6.3-51) | TODO\u0028TP6.3-52) |\n| TODO\u0028TP6.3-53) | TODO\u0028TP6.3-54) |\n| TODO\u0028TP6.3-55) | TODO\u0028TP6.3-56) |\n| TODO\u0028TP6.3-57) | TODO\u0028TP6.3-58) |\n\n## Ma prédiction\n\nJe pense pouvoir prouver TODO\u0028TP6.1-17) exigences sur huit aujourd'hui.\n", "lisible": true, "code": false}, {"chemin": "TP6/relecture.md", "texte": "# TP6 · Relecture d'un autre plan\n\nYaël Grosjean — yael.grosjean@protonmail.com\n\nPlan relu : TODO\u0028TP6.4-1)\n\n## Le périmètre est-il clair ?\n\nTODO\u0028TP6.4-2)\n\n## Chaque exigence a-t-elle une preuve ou une action ?\n\nTODO\u0028TP6.4-3)\n\n## Chaque action a-t-elle un responsable et une date ?\n\nTODO\u0028TP6.4-4)\n\n## Le calendrier est-il réaliste ?\n\nTODO\u0028TP6.4-5)\n\n## Qu'est-ce qu'un auditeur demanderait en plus ?\n\nTODO\u0028TP6.4-6)\n\n## La correction que j'ai faite dans mon plan\n\nTODO\u0028TP6.4-7)\n", "lisible": true, "code": false}], "controle": null, "vidable": false, "donnees": []}]};
+
+/* --- début fonctions pures (testées par test_guide_tp.py) --- */
+const TODO = /TODO\(([^)]*)\)/;
+const JETON = /TODO\([^)]*\)/g;
+const type = chemin => chemin.split(".").pop().toLowerCase();
+
+const separateur = texte => { const t = texte.split("\n", 1)[0]; return t.split(";").length > t.split(",").length ? ";" : ","; };
+function lireCsv(texte, sep = separateur(texte)) {
+  const lignes = []; let ligne = [], c = "", cite = false;
+  for (let i = 0; i < texte.length; i++) {
+    const x = texte[i];
+    if (cite) { if (x !== '"') c += x; else if (texte[i + 1] === '"') { c += '"'; i++; } else cite = false; }
+    else if (x === '"') cite = true;
+    else if (x === sep) { ligne.push(c); c = ""; }
+    else if (x === "\n") { ligne.push(c); lignes.push(ligne); ligne = []; c = ""; }
+    else c += x;
+  }
+  if (c || ligne.length) { ligne.push(c); lignes.push(ligne); }
+  return lignes;
+}
+const ecrireCsv = (lignes, sep) => lignes.map(l => l.map(c => /["\n]/.test(c) || c.includes(sep) ? '"' + c.replaceAll('"', '""') + '"' : c).join(sep) + "\n").join("");
+
+// « | » casserait un tableau Markdown, « " » un fichier JSON.
+const coder = (v, ligne, t) => t === "json" ? JSON.stringify(v).slice(1, -1) : ligne.startsWith("|") ? v.replaceAll("|", "\\|") : v;
+function decoder(v, ligne, t) {
+  if (t === "json") { try { return JSON.parse('"' + v + '"'); } catch { return v; } }
+  return ligne.startsWith("|") ? v.replaceAll("\\|", "|") : v;
+}
+// Un même identifiant peut servir à plusieurs champs d'un fichier : le deuxième devient « id#2 » dans la page, jamais sur le disque.
+// Une case vide d'un tableau devient aussi un champ, « vide-n ». Un CSV sans trou ni case vide se complète en ajoutant des lignes, « plus-n ».
+const LIGNES_EN_PLUS = 12;
+const caseVide = id => /^(vide|plus)-\d+$/.test(id);
+function numeroter(texte, t) {
+  const vus = {}; let n = 0;
+  texte = texte.replace(/TODO\(([^)]*)\)/g, (j, id) => (vus[id] = (vus[id] || 0) + 1) > 1 ? `TODO\u0028${id}#${vus[id]})` : j);
+  if (t === "md") return texte.split("\n").map((l, i, tout) => l.startsWith("|") && !/^\|\s*:?-/.test(tout[i + 1] || "") ? l.replace(/\|  (?=\|)/g, () => `| TODO\u0028vide-${++n}) `) : l).join("\n");
+  if (t !== "csv" || !texte) return texte;
+  const trous = idsDe(texte).length, lignes = lireCsv(texte).map(l => l.map(c => c === "" ? `TODO\u0028vide-${++n})` : c));
+  if (!trous && !n) for (let k = 0; k < LIGNES_EN_PLUS; k++) lignes.push(lignes[0].map(() => `TODO\u0028plus-${++n})`));
+  return ecrireCsv(lignes, separateur(texte));
+}
+// Un champ seul sur sa ligne, entre deux lignes vides ou dans un bloc de code, accepte plusieurs lignes.
+const bord = l => !(l || "").trim() || l.startsWith("```");
+// Deux champs qui se suivent restent sur une ligne chacun : sinon, à la relecture, rien ne dit où finit le premier.
+const seul = l => /^TODO\([^)]*\)$/.test(l || "");
+const voisin = (lignes, i, pas) => { do i += pas; while (i in lignes && !lignes[i].trim()); return lignes[i]; };
+const isole = (lignes, i) => seul(lignes[i]) && bord(lignes[i - 1]) && bord(lignes[i + 1]) && !seul(voisin(lignes, i, 1)) && !seul(voisin(lignes, i, -1));
+const idsDe = modele => [...modele.matchAll(/TODO\(([^)]*)\)/g)].map(m => m[1]);
+
+const enPlus = (l, valeurs) => l.every(c => /^TODO\(plus-\d+\)$/.test(c) && valeurs[TODO.exec(c)[1]] == null);
+// Une valeur null est un champ jamais rempli : son TODO\u0028id) reste dans le fichier, une case vide reste vide.
+function composer(modele, valeurs, t) {
+  const mettre = (texte, code) => texte.replace(JETON, j => { const id = TODO.exec(j)[1], v = valeurs[id]; return v == null ? caseVide(id) ? "" : j.replace(/#\d+\)$/, ")") : code(v); });
+  if (t === "csv") {
+    const lignes = lireCsv(modele);
+    while (lignes.length && enPlus(lignes.at(-1), valeurs)) lignes.pop();   // une ligne sautée au milieu reste : les réponses gardent leur place
+    return ecrireCsv(lignes.map(l => l.map(c => mettre(c, v => v))), separateur(modele));
+  }
+  return modele.split("\n").map(l => mettre(l, v => coder(v, l, t))).join("\n");
+}
+
+// Relit les valeurs dans le fichier de l'élève. Rend null si le fichier ne suit plus le modèle : la page n'y touche alors pas.
+function extraire(modele, texte, t) {
+  texte = texte.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const valeurs = {}, litteral = p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const noter = (id, v) => { valeurs[id] = /^TODO\([^)]*\)$/.test(v) || !v && caseVide(id) ? null : v; };
+  if (t === "csv") {
+    const a = lireCsv(modele), b = lireCsv(texte, separateur(modele));
+    while (b.length < a.length && enPlus(a[b.length], {})) b.push(a[b.length].map(() => ""));
+    const pareil = a.length === b.length && a.every((l, i) => l.length === b[i].length && l.every((c, j) => {
+      const m = new RegExp("^" + c.split(JETON).map(litteral).join("([\\s\\S]*?)") + "$").exec(b[i][j]);
+      if (m) idsDe(c).forEach((id, k) => noter(id, m[k + 1]));
+      return !!m;
+    }));
+    return pareil ? valeurs : null;
+  }
+  const lignes = modele.trimEnd().split("\n"), champs = [];
+  const motif = lignes.map((l, i) => {
+    idsDe(l).forEach(id => champs.push([id, l]));
+    if (isole(lignes, i)) return "([\\s\\S]*?)";
+    // Espaces de fin de ligne facultatifs : beaucoup d'éditeurs les retirent.
+    const parts = l.trimEnd().split(JETON).map(litteral);
+    if (parts.length > 1 && !parts.at(-1)) parts[parts.length - 2] = parts.at(-2).replace(/ $/, " ?");
+    return parts.join("([^\\n]*?)") + "[ \\t]*";
+  }).join("\n");
+  const m = new RegExp("^" + motif + "\\s*$").exec(texte);
+  if (!m) return null;
+  champs.forEach(([id, l], k) => { noter(id, m[k + 1]); if (valeurs[id] !== null) valeurs[id] = decoder(valeurs[id], l, t); });
+  return valeurs;
+}
+
+// controle.txt, écrit par verifier.ps1 : « OK ; TP4.3 ; texte » ou « À REVOIR ; TP4.3 ; texte ».
+function lireControle(texte) {
+  const lignes = texte.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim());
+  return { titre: lignes[0] || "", points: lignes.map(l => /^(OK|À REVOIR) ; (\S+) ; (.*)$/.exec(l)).filter(Boolean).map(m => ({ ok: m[1] === "OK", etape: m[2], texte: m[3] })) };
+}
+
+// Document utile à une étape : celui qui porte ses champs, sinon le script qui porte ses TODO, sinon le premier fichier nommé dans la consigne.
+const pourEtape = (id, etape) => id === etape || id.startsWith(etape + "-");
+function documentDe(e, docs) {
+  return docs.find(f => Object.keys(f.valeurs || {}).some(id => pourEtape(id, e.id)))
+    || docs.find(f => f.valeurs && (f.texte || "").includes(`TODO\u0028${e.id}-`))
+    || docs.find(f => e.consigne.join(" ").includes(f.chemin.split("/").pop()));
+}
+/* --- fin fonctions pures --- */
+
+const $ = id => document.getElementById(id);
+const echapper = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const enLigne = s => echapper(s).replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)\*([^*\s][^*]*)\*(?=\s|$)/g, "$1<em>$2</em>");
+const CLE = "guide-tp/" + D.module;
+let memoire = { faites: {} };
+try { memoire = JSON.parse(localStorage.getItem(CLE)) || memoire; } catch {}
+const retenir = () => { try { localStorage.setItem(CLE, JSON.stringify(memoire)); } catch {} };
+
+let dossier = null, tp = D.tps.find(t => t.id === memoire.tp) || D.tps[0], etape = null, doc = null;
+const parChemin = {};   // un fichier complété dans plusieurs TP n'a qu'un état
+for (const t of D.tps) t.rendus = t.rendus.map(f => parChemin[f.chemin] ??= f);
+const rendus = Object.values(parChemin), git = D.travail === "git";
+for (const f of rendus) {
+  f.modele = f.code ? f.texte || "" : numeroter(f.texte || "", type(f.chemin));
+  f.valeurs = f.code ? {} : Object.fromEntries(idsDe(f.modele).map(id => [id, null]));
+  f.sales = new Set(); f.probleme = ""; f.file = Promise.resolve();
+}
+const facultatif = id => /\.B\d/.test(id);
+const trousDuCode = f => (f.contenu ?? f.texte ?? "").split("\n").filter(l => !/^\s*#/.test(l) && l.includes("TODO\u0028")).length;
+// Les cases vides ne sont pas toutes à remplir : elles comptent seulement si le fichier n'a aucun TODO et que rien n'y est saisi.
+const vides = f => {
+  if (f.code) return git && f.lisible ? trousDuCode(f) : 0;
+  const ids = Object.keys(f.valeurs), trous = ids.filter(id => !caseVide(id));
+  if (!trous.length) return ids.length && ids.every(id => f.valeurs[id] === null) ? 1 : 0;
+  return trous.filter(id => f.valeurs[id] === null && !facultatif(id)).length;
+};
+
+/* ---------- fichiers ---------- */
+async function poignee(chemin) {
+  const parties = chemin.split("/"); const nom = parties.pop(); let d = dossier;
+  for (const p of parties) d = await d.getDirectoryHandle(p);
+  return d.getFileHandle(nom);
+}
+const lireDisque = async f => (await (await poignee(f.chemin)).getFile()).text();
+
+async function charger(f) {
+  let texte;
+  try { texte = await lireDisque(f); }
+  catch (e) { f.contenu = null; f.probleme = e.name === "NotFoundError" ? "Ce fichier n'est pas encore dans votre dossier." : "Lecture impossible : " + e.message; return null; }
+  f.contenu = texte.replaceAll("\r\n", "\n");
+  if (f.texte === null || !Object.keys(f.valeurs).length) { f.probleme = ""; return null; }
+  const lues = extraire(f.modele, texte, type(f.chemin));
+  if (!lues) {
+    f.probleme = "Vous avez changé la structure de ce fichier à la main. La page n'y touche plus : continuez dans votre éditeur.";
+    return null;
+  }
+  f.probleme = "";
+  for (const id in lues) if (!f.sales.has(id)) f.valeurs[id] = lues[id];   // une saisie en cours passe avant le disque
+  return texte;
+}
+
+async function chargerControle(t) {
+  try { t.resultat = lireControle(await lireDisque({ chemin: t.controle })); } catch { t.resultat = null; }
+}
+
+// Le fichier est relu juste avant l'écriture : une modification faite ailleurs n'est jamais écrasée.
+function enregistrer(f) {
+  return f.file = f.file.then(async () => {
+    if (!dossier || !f.sales.size) return;
+    const texte = await charger(f);
+    if (texte === null) return;
+    const envoi = Object.fromEntries([...f.sales].map(id => [id, f.valeurs[id]]));
+    let sortie = composer(f.modele, f.valeurs, type(f.chemin));
+    if (texte.includes("\r\n")) sortie = sortie.replaceAll("\n", "\r\n");
+    const flux = await (await poignee(f.chemin)).createWritable();
+    await flux.write(sortie); await flux.close();
+    for (const id in envoi) if (f.valeurs[id] === envoi[id]) f.sales.delete(id);
+    f.enregistre = true;
+  }).catch(e => { f.probleme = "Enregistrement impossible : " + e.message + " Vos dernières réponses ne sont pas dans le fichier."; })
+    .then(() => { rafraichir(); });
+}
+
+// Le dossier choisi est retenu par le navigateur : à la prochaine ouverture de la page, un clic suffit.
+const magasin = (mode, action) => new Promise((ok, ko) => {
+  const r = indexedDB.open("guide-tp", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("dossiers");
+  r.onerror = () => ko(r.error);
+  r.onsuccess = () => {
+    try { const q = action(r.result.transaction("dossiers", mode).objectStore("dossiers")); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); }
+    catch (e) { ko(e); }
+  };
+});
+async function proposerRetenu() {
+  let retenu;
+  try { retenu = await magasin("readonly", m => m.get(D.module)); } catch {}
+  if (!retenu || dossier) return;
+  if (await retenu.queryPermission({ mode: "readwrite" }) === "granted") return ouvrir(retenu);
+  $("ouvrir").textContent = `Rouvrir le dossier « ${retenu.name} »`;
+  $("ouvrir").onclick = () => ouvrir(retenu);
+  $("autre").hidden = false;
+}
+
+async function ouvrir(retenu) {
+  alerter("");
+  let choisi;
+  try {
+    choisi = retenu || await showDirectoryPicker({ mode: "readwrite" });
+    if (retenu && await retenu.requestPermission({ mode: "readwrite" }) !== "granted") { alerter("Le navigateur n'a pas l'autorisation de modifier ce dossier. Recommencez et acceptez."); return; }
+  }
+  catch (e) { if (e.name !== "AbortError") alerter("Le dossier n'a pas pu être ouvert : " + e.message); return; }
+  await Promise.all(rendus.map(f => f.file));
+  if (rendus.some(f => f.sales.size) && !confirm("Des réponses ne sont pas encore enregistrées. Changer de dossier quand même ?")) return;
+  const ancien = dossier; dossier = choisi;
+  try { await poignee(D.tps[0].rendus[0].chemin); }
+  catch { dossier = ancien; alerter(`Le dossier « ${choisi.name} » n'est pas votre dépôt : il ne contient pas ${D.tps[0].rendus[0].chemin}. Choisissez le dossier qui contient ${D.tps[0].id}.`); return; }
+  magasin("readwrite", m => m.put(dossier, D.module)).catch(() => {});   // pas retenu : l'élève le choisira de nouveau
+  let clone = false;
+  try { await dossier.getDirectoryHandle(".git"); clone = true; } catch {}
+  if (git && !clone) alerter("Ce dossier ne semble pas être un dépôt cloné. Vos réponses s'enregistrent, mais vous ne pourrez pas les envoyer sur GitHub depuis ce dossier.");
+  for (const f of rendus) {
+    f.sales.clear(); f.enregistre = false;
+    for (const id in f.valeurs) f.valeurs[id] = null;
+    await charger(f);
+  }
+  if (D.verifier?.machine) await Promise.all(D.tps.map(chargerControle));
+  afficherTp();
+}
+function alerter(texte) { $("alerte").textContent = texte; $("alerte").hidden = !texte; }
+
+/* ---------- affichage des documents ---------- */
+function champ(id, titre, multi) {
+  // Un TODO qui ne vient pas du modèle (fichier produit par l'élève) reste du texte.
+  if (!Object.hasOwn(doc.valeurs || {}, id)) return `<span>${echapper(`TODO\u0028${id})`)}</span>`;
+  const chiffre = titre === "vraisemblance" || titre === "gravite";
+  const nom = echapper((titre ? titre + ", " : "Réponse, ") + (caseVide(id) ? "case à compléter" : "champ " + id.replace("#", " numéro ")));
+  if (chiffre) return `<select class="champ" data-id="${echapper(id)}" aria-label="${nom}"><option value=""></option><option>1</option><option>2</option><option>3</option></select>`;
+  return `<textarea class="champ" rows="${multi ? 3 : 1}" ${multi ? "data-multi" : ""} data-id="${echapper(id)}" aria-label="${nom}"></textarea>`;
+}
+function avecChamps(texte, titre) {
+  return texte.split(/(TODO\([^)]*\))/).map(p => TODO.test(p) ? champ(TODO.exec(p)[1], titre) : p.trim() ? `<span>${enLigne(p)}</span>` : "").join("");
+}
+function tableau(lignes) {
+  const [tete, ...reste] = lignes;
+  return `<div class="defile"><table><thead><tr>${tete.map(c => `<th scope="col">${enLigne(c.replaceAll("_", " "))}</th>`).join("")}</tr></thead><tbody>${
+    reste.map(l => `<tr>${l.map((c, i) => `<td data-titre="${echapper((tete[i] || "").replaceAll("_", " ").replace(/[`*]/g, ""))}">${avecChamps(c, tete[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function enHtml(chemin, texte) {
+  if (type(chemin) === "csv") return tableau(lireCsv(texte));
+  if (!["md", "json"].includes(type(chemin))) return `<pre>${echapper(texte)}</pre>`;
+  if (type(chemin) === "json") return texte.split("\n").map(l => TODO.test(l) ? `<div class="phrase">${avecChamps(l)}</div>` : `<div><code>${echapper(l) || " "}</code></div>`).join("");
+  const l = texte.split("\n"); let h = "";
+  for (let i = 0; i < l.length; i++) {
+    const x = l[i]; let m;
+    if (!x.trim() || x.startsWith("Yaël Grosjean — ") || x.startsWith("Remplacez chaque TODO")) continue;
+    if (x.trimStart().startsWith("```")) { const code = [], marge = x.search(/\S/); while (++i < l.length && !l[i].trimStart().startsWith("```")) code.push(l[i].slice(marge)); h += code.length === 1 && isole(l, i - 1) ? champ(TODO.exec(code[0])[1], "", true) : `<pre>${echapper(code.join("\n"))}</pre>`; }
+    else if (m = /^(#{1,3}) (.*)/.exec(x)) h += TODO.test(x) ? `<h${m[1].length} class="phrase">${avecChamps(m[2])}</h${m[1].length}>` : `<h${m[1].length}>${enLigne(m[2])}</h${m[1].length}>`;
+    else if (x.startsWith("|")) {
+      const t = []; for (; i < l.length && l[i].startsWith("|"); i++) t.push(l[i].trim().slice(1, -1).split("|").map(c => c.trim()));
+      i--; h += tableau(t.filter((_, n) => n !== 1));
+    }
+    else if (isole(l, i)) h += champ(TODO.exec(x)[1], "", true);
+    else if (TODO.test(x)) h += `<div class="phrase">${avecChamps(x.replace(/^- /, "• "))}</div>`;
+    else if (m = /^(- |\d+\. )/.exec(x)) {
+      const b = m[1] === "- " ? "ul" : "ol", motif = b === "ul" ? /^- / : /^\d+\. /; h += b === "ol" ? `<ol start="${parseInt(x)}">` : "<ul>";
+      for (; i < l.length && motif.test(l[i]) && !TODO.test(l[i]); i++) h += `<li>${enLigne(l[i].replace(motif, ""))}</li>`;
+      i--; h += `</${b}>`;
+    }
+    else h += `<p>${enLigne(x)}</p>`;
+  }
+  return h;
+}
+
+// shortcut: score calculé seulement si le tableau a ces trois colonnes ; à sortir du code si un autre module a un calcul.
+function calculerScores(f) {
+  if (type(f.chemin) !== "csv") return;
+  const [tete, ...lignes] = lireCsv(f.modele), n = ["vraisemblance", "gravite", "score"].map(c => tete.indexOf(c));
+  if (n.includes(-1)) return;
+  for (const l of lignes) {
+    const [v, g, s] = n.map(i => (TODO.exec(l[i]) || [])[1]);
+    if (!v || !g || !s || !(f.sales.has(v) || f.sales.has(g))) continue;
+    f.valeurs[s] = f.valeurs[v] && f.valeurs[g] ? String(f.valeurs[v] * f.valeurs[g]) : null; f.sales.add(s);
+  }
+}
+
+function afficherDoc() {
+  const docs = [...tp.donnees, ...tp.rendus];
+  $("onglets-doc").innerHTML = docs.map((f, i) => `<button data-n="${i}" aria-current="${f === doc}">${echapper(f.chemin.split("/").pop())} <small>${f.valeurs ? "à remettre" : "à lire"}</small></button>`).join("");
+  const fixe = !doc.valeurs || Object.keys(doc.valeurs).length, texte = !doc.lisible ? null : fixe ? doc.modele || doc.texte : doc.contenu ?? doc.texte;
+  $("doc").innerHTML = texte === null
+    ? `<p>${!doc.lisible ? "Ce fichier s'ouvre avec son logiciel, pas dans cette page. Il se trouve dans votre dépôt :" : doc.code ? "Ce fichier n'est pas dans le dépôt au départ : les consignes disent d'où il vient. Il va ici :" : doc.valeurs ? "Vous produisez ce fichier pendant le TP : enregistrez-le dans votre dépôt sous le nom" : "Fichier à consulter dans votre dépôt :"} <code>${echapper(doc.chemin)}</code>.</p>`
+    : (doc.code ? `<p>Ce fichier se complète dans ${type(doc.chemin) === "ps1" ? "l'éditeur PowerShell" : git ? "votre éditeur de code" : D.travail === "codespace" ? "votre codespace" : "votre Codespace ou sur GitHub"}. La page montre la version ${git ? "enregistrée dans votre dossier" : "de départ"}.</p>` : "") + enHtml(doc.chemin, texte);
+  rafraichir();
+}
+
+function rafraichir() {
+  $("dossier").textContent = dossier ? "Dossier ouvert : " + dossier.name : "Ouvrir mon dossier";
+  $("dossier").className = dossier ? "ouvert" : "";
+  $("accueil").hidden = !!dossier;
+  const remplissable = doc.valeurs && Object.keys(doc.valeurs).length, bloque = !dossier || !!doc.probleme && !doc.sales.size;
+  for (const c of $("doc").querySelectorAll(".champ")) {
+    const id = c.dataset.id, v = doc.valeurs[id] ?? "";
+    c.disabled = bloque;
+    c.classList.toggle("active", !!etape && pourEtape(id, etape));
+    if (c.tagName === "SELECT" && v && ![...c.options].some(o => o.value === v)) c.add(new Option(v));
+    if (c !== document.activeElement && c.value !== v) c.value = v;
+  }
+  $("pied-doc").hidden = !doc.valeurs || doc.code && !git;
+  if (doc.valeurs) {
+    const n = vides(doc);
+    $("etat").textContent = !dossier ? "Ouvrez votre dossier pour remplir ce document."
+      : doc.probleme || (doc.sales.size ? "Enregistrement…" : (doc.enregistre ? "Enregistré dans votre dossier. " : "")
+        + (remplissable ? (n ? Object.keys(doc.valeurs).every(caseVide) ? "Rien n'est encore saisi." : `Champs à remplir : ${n}.` : "Tous les champs sont traités.") : doc.code && n ? `TODO restants dans ce fichier : ${n}.` : "Ce fichier est dans votre dossier."));
+    $("vider").hidden = bloque || !n || !remplissable || !tp.vidable;
+  }
+  const obligatoires = tp.etapes.filter(e => !e.bonus), faites = obligatoires.filter(e => memoire.faites[e.id]).length;
+  $("avancement").textContent = `Étapes terminées : ${faites} sur ${obligatoires.length}`;
+  $("barre").style.width = 100 * faites / obligatoires.length + "%";
+  const reste = tp.rendus.filter(f => (git || !f.code) && (f.probleme || f.sales.size || vides(f)));
+  $("manque").textContent = !dossier ? "Ouvrez votre dossier pour voir ce qu'il reste à remplir."
+    : reste.length ? "À terminer ou à vérifier : " + reste.map(f => f.chemin).join(", ") + "." : "Tous vos fichiers sont prêts.";
+  const cd = D.verifier?.dossier ? `cd ${D.verifier.dossier}\n` : "";
+  $("commandes").textContent = `${cd}git add .\ngit commit -m "${tp.etapes.find(e => e.id === etape)?.commit || tp.id}"\ngit push`;
+  $("controler").textContent = tp.controler ? "Vérifiez : " + tp.controler : "";
+  const envoi = tp.rendus.filter(f => !f.code && (f.texte === null ? f.contenu != null : Object.values(f.valeurs).some(v => v !== null)));
+  $("a-envoyer").innerHTML = envoi.map(f => `<li><code>${echapper(f.chemin)}</code></li>`).join("") || "<li>Aucun fichier rempli pour l'instant.</li>";
+  $("dossier-tp").textContent = tp.id;
+  $("verifier").hidden = !D.verifier;
+  if (D.verifier) {
+    const res = tp.resultat, bons = res ? res.points.filter(p => p.ok).length : 0;
+    $("commande-verif").textContent = `${cd}${D.verifier.commande} ${tp.id.slice(2)}`;
+    $("resultat").innerHTML = !tp.controle ? "" : res ? `<p><b>${bons} OK sur ${res.points.length}</b> <span class="duree">${echapper(res.titre)}</span></p>` + points(res.points)
+      : `<p>${dossier ? "Aucun résultat pour l'instant." : "Ouvrez votre dossier pour voir le résultat ici."}</p>`;
+  }
+}
+
+const points = liste => `<ul class="points">${liste.map(p => `<li class="${p.ok ? "ok" : "revoir"}"><b>${p.ok ? "OK" : "À REVOIR"}</b> ${echapper(p.etape)} · ${echapper(p.texte)}</li>`).join("")}</ul>`;
+
+/* ---------- étapes ---------- */
+const terminee = t => t.etapes.every(e => e.bonus || memoire.faites[e.id]);
+function suivreEtape() {
+  const e = tp.etapes.find(x => x.id === etape), cible = e && documentDe(e, [...tp.donnees, ...tp.rendus]);
+  if (cible && cible !== doc) { doc = cible; afficherDoc(); } else rafraichir();
+  // sur une seule colonne, descendre au champ cacherait la consigne
+  if (matchMedia("(min-width: 1001px)").matches) for (const x of [$("etapes").querySelector(".courante"), $("doc").querySelector(".champ.active")]) x?.scrollIntoView({ block: "nearest" });
+}
+function afficherEtapes() {
+  const actif = document.activeElement, focus = $("etapes").contains(actif) && (etape || actif.dataset.etape);
+  const carte = e => {
+    const vus = (tp.resultat ? tp.resultat.points : []).filter(p => p.etape === e.id), ouverte = e.id === etape, faite = !!memoire.faites[e.id];
+    return `<div class="etape ${ouverte ? "courante" : ""} ${faite ? "faite" : ""}">
+      <button data-etape="${e.id}" aria-expanded="${ouverte}"><span class="puce">${faite ? "✓" : e.id}</span><b>${enLigne(e.titre)}</b>${vus.some(p => !p.ok) ? '<span class="drapeau">À revoir</span>' : ""}</button>
+      <div class="corps" ${ouverte ? "" : "hidden"}><ol>${e.consigne.map(c => `<li>${enLigne(c)}</li>`).join("")}</ol>
+      ${(e.indice || "").split("\n").filter(Boolean).map((t, i, l) => `<details><summary>Je bloque : voir l'indice${l.length > 1 ? " " + (i + 1) : ""}</summary>${enLigne(t)}</details>`).join("")}
+      ${e.voir ? `<div class="voir"><b>Vous devez voir</b>${enLigne(e.voir)}</div>` : ""}
+      ${vus.length ? points(vus) : ""}
+      <label class="fait"><input type="checkbox" data-faite="${e.id}" ${faite ? "checked" : ""}>J'ai terminé</label></div></div>`;
+  };
+  $("etapes").innerHTML = tp.etapes.filter(e => !e.bonus).map(carte).join("")
+    + (tp.etapes.some(e => e.bonus) ? "<h3>Pour aller plus loin</h3>" + tp.etapes.filter(e => e.bonus).map(carte).join("") : "");
+  if (focus) $("etapes").querySelector(`[data-etape="${focus}"]`)?.focus({ preventScroll: true });
+  for (const b of $("onglets-tp").children) {
+    const t = D.tps.find(x => x.id === b.dataset.tp);
+    b.textContent = t.id + (terminee(t) ? " ✓" : ""); b.setAttribute("aria-current", t === tp);
+  }
+}
+function afficherTp() {
+  if (!tp.etapes.some(e => e.id === etape)) etape = (tp.etapes.find(e => !memoire.faites[e.id]) || tp.etapes[0]).id;
+  if (![...tp.donnees, ...tp.rendus].includes(doc)) doc = documentDe(tp.etapes.find(e => e.id === etape), [...tp.donnees, ...tp.rendus]) || tp.donnees[0] || tp.rendus[0];
+  const notes = (tp === D.tps[0] ? `<div class="avant"><b>À faire en premier</b><p>Donnez le lien de votre dépôt public au formateur avec <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwUEf-WUC0jZeu_ZUeIJf6G3VKmNRUmF8S1NQZdPnoPDcTdA/viewform" target="_blank" rel="noopener">le formulaire de rendu</a>. Une seule fois pour tout le module.</p></div>` : "")
+    + (tp.avant.length ? `<div class="avant"><b>Avant de commencer</b><ul>${tp.avant.map(a => `<li>${enLigne(a)}</li>`).join("")}</ul></div>` : "");
+  $("intro").innerHTML = `<div><h1>${tp.id} · ${enLigne(tp.titre)}</h1><p class="duree">${tp.duree} min${tp.debrief ? ", débrief compris" : ""}</p><p>${enLigne(tp.cas)}</p></div>` + (notes && `<div>${notes}</div>`);
+  afficherEtapes(); afficherDoc();
+  const nav = $("onglets-tp"), b = nav.querySelector("[aria-current=true]");
+  nav.scrollLeft = b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2;   // l'onglet choisi reste visible sur un écran étroit
+}
+
+/* ---------- actions ---------- */
+$("onglets-tp").onclick = e => { const b = e.target.closest("button"); if (!b) return; tp = D.tps.find(t => t.id === b.dataset.tp); memoire.tp = tp.id; retenir(); afficherTp(); document.querySelector(".colonne").scrollTop = 0; };
+$("onglets-doc").onclick = e => { const b = e.target.closest("button"); if (!b) return; doc = [...tp.donnees, ...tp.rendus][b.dataset.n]; afficherDoc(); };
+$("etapes").onclick = e => { const b = e.target.closest("button"); if (!b) return; etape = etape === b.dataset.etape ? null : b.dataset.etape; afficherEtapes(); suivreEtape(); };
+$("etapes").onchange = e => {
+  const id = e.target.dataset.faite; if (!id) return;
+  memoire.faites[id] = e.target.checked; retenir();
+  if (e.target.checked) { const suite = tp.etapes[tp.etapes.findIndex(x => x.id === id) + 1]; if (suite) etape = suite.id; }
+  afficherEtapes(); suivreEtape();
+};
+$("doc").onkeydown = e => { if (e.key === "Enter" && e.target.tagName === "TEXTAREA" && !("multi" in e.target.dataset)) e.preventDefault(); };
+$("doc").oninput = e => {
+  const id = e.target.dataset.id; if (!id) return;
+  const f = doc;
+  f.valeurs[id] = ("multi" in e.target.dataset ? e.target.value : e.target.value.replace(/\s*\n\s*/g, " ")).trim() || null; f.sales.add(id);
+  calculerScores(f); rafraichir();
+  clearTimeout(f.minuteur); f.minuteur = setTimeout(() => enregistrer(f), 600);
+};
+$("doc").addEventListener("focusout", e => { if (e.target.dataset.id) { enregistrer(doc); } });
+$("vider").onclick = () => {
+  if (!confirm("Les champs que vous n'avez pas remplis seront enregistrés vides. Continuer ?")) return;
+  for (const id in doc.valeurs) if (doc.valeurs[id] === null && !facultatif(id) && !caseVide(id)) { doc.valeurs[id] = ""; doc.sales.add(id); }
+  enregistrer(doc);
+};
+for (const b of document.querySelectorAll("[data-copier]")) b.onclick = async () => {
+  const cible = $(b.dataset.copier), nom = b.textContent;
+  try { await navigator.clipboard.writeText(cible.textContent); b.textContent = "Copié"; }
+  catch { getSelection().selectAllChildren(cible); b.textContent = "Sélectionné : faites Ctrl+C"; }
+  b.disabled = true; setTimeout(() => { b.textContent = nom; b.disabled = false; }, 2000);
+};
+$("ouvrir").onclick = $("autre").onclick = $("dossier").onclick = () => ouvrir();
+// Au retour sur la page, on relit les fichiers : ils ont pu changer dans un éditeur, après verifier.ps1 ou après un « git pull »
+addEventListener("focus", async () => {
+  if (!dossier) return;
+  const t = tp;
+  for (const f of t.rendus) await charger(f);
+  for (const f of rendus) if (f.sales.size) enregistrer(f);   // nouvel essai après un enregistrement impossible
+  if (D.verifier?.machine) await chargerControle(t);
+  if (t !== tp) return;
+  afficherEtapes();
+  if (doc.valeurs && !Object.keys(doc.valeurs).length) afficherDoc(); else rafraichir();
+});
+addEventListener("beforeunload", e => { if (rendus.some(f => f.sales.size)) e.preventDefault(); });
+
+$("titre-module").textContent = document.title = "Guide des TP · " + D.titre;
+if (!git) $("accueil-texte").textContent = "Votre dépôt est celui que vous avez créé avec « Use this template », pas le dépôt modèle du formateur. Sur sa page GitHub, cliquez sur « Code », puis « Download ZIP », et extrayez le fichier. Choisissez ici le dossier extrait qui contient TP1. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.";
+if (D.travail === "github") {
+  $("par-github").hidden = false; $("par-git").hidden = $("commandes").hidden = document.querySelector('[data-copier="commandes"]').hidden = true;
+}
+if (D.travail === "codespace") {
+  document.querySelector("#rendre h2").textContent = "Finir le TP"; $("relire").hidden = true;
+  $("par-git").textContent = "Vos TP ne sont pas notés : seul le lien de votre dépôt est demandé. Vos réponses restent dans le dossier de votre PC. Votre code est dans le codespace : enregistrez-le avec ces commandes, dans son terminal.";
+}
+if (D.verifier?.machine) {
+  $("ou-verifier").textContent = `Sur ${D.verifier.machine}, ouvrez PowerShell en administrateur, lancez la vérification, puis revenez sur cette page : le résultat s'affiche ici.`;
+  $("accueil-texte").textContent = `Sur ${D.verifier.machine}, choisissez le dossier ${D.verifier.dossier}. Le navigateur vous demande l'autorisation de le modifier : acceptez. Vos réponses s'enregistrent alors directement dans vos fichiers.`;
+  $("ou-taper").textContent = "Vérifiez d'abord votre TP, puis tapez ces commandes dans PowerShell.";
+}
+if (!window.showDirectoryPicker) {
+  $("accueil-texte").textContent = "Ce navigateur ne peut pas écrire dans un dossier. Ouvrez cette page avec Edge ou Chrome, sur un ordinateur.";
+  $("ouvrir").hidden = $("dossier").hidden = true;
+}
+$("onglets-tp").innerHTML = D.tps.map(t => `<button data-tp="${t.id}"></button>`).join("");
+afficherTp();
+if (window.showDirectoryPicker) proposerRetenu();
+</script>
+</body>
+</html>

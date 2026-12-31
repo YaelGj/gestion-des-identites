@@ -1,0 +1,9 @@
+id,exigence,texte_source,nature,priorite,preuve_attendue,ou_la_trouver,etat
+E1,Chacun n'accède qu'aux données nécessaires à son travail,"RGPD, articles 5 (minimisation) et 32 (sécurité)",TODO(TP6.1-1),TODO(TP6.1-2),TODO(TP6.2-1),TODO(TP6.2-2),TODO(TP6.2-3)
+E2,GrandArome peut montrer ce qu'elle fait pour protéger les accès,"RGPD, article 5 (capacité de démontrer)",TODO(TP6.1-3),TODO(TP6.1-4),TODO(TP6.2-4),TODO(TP6.2-5),TODO(TP6.2-6)
+E3,"Une violation de données est signalée dans les 72 heures si possible, et toujours notée","RGPD, article 33",TODO(TP6.1-5),TODO(TP6.1-6),TODO(TP6.2-7),TODO(TP6.2-8),TODO(TP6.2-9)
+E4,Chaque personne a son propre identifiant,"CNIL, guide de la sécurité des données personnelles",TODO(TP6.1-7),TODO(TP6.1-8),TODO(TP6.2-10),TODO(TP6.2-11),TODO(TP6.2-12)
+E5,"Les droits sont revus au moins une fois par an, avec les métiers","CNIL, guide de la sécurité des données personnelles",TODO(TP6.1-9),TODO(TP6.1-10),TODO(TP6.2-13),TODO(TP6.2-14),TODO(TP6.2-15)
+E6,Les connexions sont enregistrées et gardées de six mois à un an,"CNIL, guide de la sécurité des données personnelles",TODO(TP6.1-11),TODO(TP6.1-12),TODO(TP6.2-16),TODO(TP6.2-17),TODO(TP6.2-18)
+E7,"Les droits d'accès sont donnés, modifiés et retirés selon une règle écrite","ISO/IEC 27001, annexe A (droits d'accès)",TODO(TP6.1-13),TODO(TP6.1-14),TODO(TP6.2-19),TODO(TP6.2-20),TODO(TP6.2-21)
+E8,"Une connexion sensible demande une deuxième preuve, et un mot de passe utilisé seul a au moins 15 caractères","NIST SP 800-63B, révision 4",TODO(TP6.1-15),TODO(TP6.1-16),TODO(TP6.2-22),TODO(TP6.2-23),TODO(TP6.2-24)

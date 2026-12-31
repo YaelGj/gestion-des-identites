@@ -60,7 +60,7 @@ Vous devez voir : Quatre réponses, deux remarques, et les remarques reçues lue
 - `TP1/rapport.md`
 - `TP1/relecture.md`
 
-# TP2 · Où doivent vivre les comptes de GrandArome ?
+# TP2 · Où ranger les comptes ?
 
 95 min, débrief compris.
 
@@ -116,7 +116,7 @@ Vous devez voir : Une réponse sans mot technique non expliqué.
 - `TP2/applications.csv`
 - `TP2/comparaison.md`
 
-# TP3 · Qui doit pouvoir faire quoi à la Finance ?
+# TP3 · Qui peut faire quoi à la Finance ?
 
 95 min, débrief compris.
 
@@ -176,7 +176,7 @@ Vous devez voir : Une étape précise de votre plan, avec son acteur.
 - `TP3/acces.csv`
 - `TP3/plan.md`
 
-# TP4 · Une seule connexion pour Compta et Trésorerie
+# TP4 · Relier deux applications au SSO
 
 85 min, débrief compris.
 
@@ -239,7 +239,7 @@ Vous devez voir : Le fichier contient votre rôle et votre client, sans aucun mo
 - `TP4/realm-export.json`
 - `iam/apps/tresorerie/config.json`
 
-# TP5 · Une deuxième preuve, un départ et un plan
+# TP5 · Double preuve, départ et plan
 
 100 min, débrief compris.
 

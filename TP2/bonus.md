@@ -10,7 +10,7 @@ Dessinez l'état actuel avec un schéma en texte, avec une ligne par application
 
 ## Bonus 2, après TP2.2 « Comparer les trois modèles »
 
-Reprenez la comparaison pour une multinationale fictive de 30 filiales dans 12 pays, dont certaines sont vendues ou achetées chaque année. Qu'est-ce qui change dans vos inconvénients ?
+Reprenez la comparaison pour une multinationale de 30 filiales dans 12 pays, dont certaines sont vendues ou achetées chaque année. Qu'est-ce qui change dans vos inconvénients ?
 
 ## Bonus 3, après TP2.3 « Choisir et justifier »
 

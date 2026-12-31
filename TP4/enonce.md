@@ -1,4 +1,4 @@
-# TP4 · Une seule connexion pour Compta et Trésorerie
+# TP4 · Relier deux applications au SSO
 
 Yaël Grosjean — yael.grosjean@protonmail.com
 

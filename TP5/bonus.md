@@ -18,4 +18,4 @@ Dans « Realm settings », « Security defenses », « Brute force detection »,
 
 ## Bonus 4, après TP5.4 « Planifier la mise en place »
 
-Refaites la comparaison et le plan pour une entreprise fictive de commerce en ligne, avec 60 salariés et 200 000 clients. Séparez les comptes des salariés et ceux des clients.
+Refaites la comparaison et le plan pour une entreprise de commerce en ligne, avec 60 salariés et 200 000 clients. Séparez les comptes des salariés et ceux des clients.

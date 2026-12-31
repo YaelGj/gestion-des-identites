@@ -1,4 +1,4 @@
-# TP3 · Qui doit pouvoir faire quoi à la Finance ?
+# TP3 · Qui peut faire quoi à la Finance ?
 
 Yaël Grosjean — yael.grosjean@protonmail.com
 

@@ -14,7 +14,7 @@ Avec un tableur ou une commande, sortez les comptes sans connexion depuis 90 jou
 
 ## Bonus 3, après TP3.3 « Planifier les quatre processus »
 
-Vous êtes responsable des identités et des accès (IAM) d'une banque fictive. Réécrivez votre plan pour les conseillers qui voient les comptes des clients. Dites ce que chaque bonne pratique protège.
+Vous êtes responsable des identités et des accès (IAM) d'une banque. Réécrivez votre plan pour les conseillers qui voient les comptes des clients. Dites ce que chaque bonne pratique protège.
 
 ## Bonus 4, après TP3.4 « Rejouer le cas de Bruno »
 

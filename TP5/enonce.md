@@ -1,4 +1,4 @@
-# TP5 · Une deuxième preuve, un départ et un plan
+# TP5 · Double preuve, départ et plan
 
 Yaël Grosjean — yael.grosjean@protonmail.com
 

@@ -1,4 +1,4 @@
-# TP4 · Une seule connexion
+# TP4 · Relier deux applications au SSO
 
 Yaël Grosjean — yael.grosjean@protonmail.com
 

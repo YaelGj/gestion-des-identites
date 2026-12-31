@@ -6,7 +6,7 @@ Les bonus ne donnent aucun point. Écrivez votre réponse sous la question.
 
 ## Bonus 1, après TP6.1 « Classer les exigences »
 
-Cherchez sur Légifrance si la loi française qui applique la directive NIS 2 est promulguée. Écrivez votre source, sa date, et une exigence à ajouter au tableau.
+La loi n° 2026-1234 du 23/12/2026 applique la directive NIS 2 en France. Cherchez-la sur Légifrance. Écrivez l'article que vous avez lu, et une exigence à ajouter au tableau.
 
 ## Bonus 2, après TP6.2 « Relier chaque exigence à une preuve »
 

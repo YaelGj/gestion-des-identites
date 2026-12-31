@@ -1,4 +1,4 @@
-# TP2 · Où doivent vivre les comptes de GrandArome ?
+# TP2 · Où ranger les comptes ?
 
 Yaël Grosjean — yael.grosjean@protonmail.com
 
